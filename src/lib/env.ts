@@ -12,9 +12,6 @@ export const env = {
   get tmdbApiKey() {
     return read("TMDB_API_KEY");
   },
-  get databaseUrl() {
-    return read("DATABASE_URL") ?? "file:./dev.db";
-  },
 };
 
 export function isTmdbConfigured(): boolean {

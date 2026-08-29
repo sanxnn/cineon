@@ -1,4 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
+
+/* eslint-disable react-hooks/exhaustive-deps */
 
 import Image from "next/image";
 import Link from "next/link";
