@@ -1,101 +1,60 @@
 # Cineon
 
-Modern movie and TV discovery platform. Built with Next.js, TypeScript, Tailwind CSS, and Prisma.
+Cineon adalah website streaming film dan serial yang dikembangkan sebagai proyek eksperimen dan showcase portofolio. Rebuild berfokus pada pengalaman menonton tanpa akun, desain responsif, dan integrasi metadata melalui [OpenAPI Sanxnn](https://github.com/sanxnn/OpenAPI).
 
-## Stack
+## Status proyek
 
-- **Framework:** Next.js 16 (App Router, Turbopack)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS 4
-- **Database:** Prisma 6 + SQLite (PostgreSQL-ready)
-- **Data source:** TMDB API
-- **Icons:** Lucide React
+**Rebuild berada pada tahap perencanaan.** Branch `main` masih memuat aplikasi referensi berbasis Next.js, TypeScript, dan Tailwind CSS yang mengambil metadata dari TMDB di sisi server. Implementasi baru dirancang dari nol menggunakan JavaScript dan Next.js App Router.
 
-## Getting started
+### Target rilis pertama
 
-### 1. Install dependencies
+- Guest Mode untuk menjelajahi katalog, mencari judul, memilih episode, dan menonton tanpa akun.
+- Banner, poster, dark mode, dan ambient mode dalam antarmuka responsif.
+- Bahasa Indonesia sebagai default dengan pilihan bahasa Inggris.
+- OpenAPI Sanxnn `/v1` untuk metadata dan VidSrc sebagai penyedia awal pemutaran.
 
-```bash
-npm install
-```
+Akun, favorit, dan watchlist lintas perangkat masuk fase berikutnya. Kontrak daftar musim masih perlu disepakati agar pemilih musim dapat menampilkan seluruh musim yang tersedia.
 
-### 2. Set up environment
+## Arsitektur target
 
-Copy `.env.example` to `.env` and fill in your TMDB API key:
+Server Next.js mengakses OpenAPI Sanxnn menggunakan token khusus Cineon. Kredensial TMDB berada di gateway. Integrasi pemutaran memakai penyedia embed secara terpisah dari alur metadata. Rilis Guest Mode dirancang berjalan tanpa basis data. [Rancangan teknis](TRD.md)
 
-```bash
-cp .env.example .env
-```
+## Menjalankan aplikasi yang ada di main
 
-Get a free key at <https://www.themoviedb.org/settings/api>.
-
-```env
-TMDB_API_KEY=your_key_here
-DATABASE_URL="file:./dev.db"
-```
-
-### 3. Initialize the database
+Gunakan Node.js 20.9 atau lebih baru dan npm.
 
 ```bash
-npm run db:generate
-npm run db:push
+git clone https://github.com/sanxnn/cineon.git
+cd cineon
+npm ci
 ```
 
-### 4. Start the dev server
+Buat file `.env.local` di root repo dan isi dengan API key v3 TMDB untuk aplikasi referensi.
 
-```bash
-npm run dev
+```dotenv
+TMDB_API_KEY=your_tmdb_api_key
 ```
 
-Visit <http://localhost:3000>.
+Jalankan `npm run dev`, lalu buka [localhost:3000](http://localhost:3000).
 
-## Scripts
+| Perintah | Kegunaan |
+|---|---|
+| `npm run dev` | Menjalankan server pengembangan |
+| `npm run lint` | Memeriksa kode dengan ESLint |
+| `npm run build` | Membuat build produksi |
+| `npm run start` | Menjalankan build produksi |
 
-| Command | Purpose |
-|---------|---------|
-| `npm run dev` | Start dev server |
-| `npm run build` | Production build |
-| `npm run start` | Run production build |
-| `npm run lint` | ESLint |
-| `npm run db:generate` | Generate Prisma client |
-| `npm run db:migrate` | Create/apply migration |
-| `npm run db:push` | Push schema to DB without migration |
-| `npm run db:studio` | Open Prisma Studio |
+Rebuild akan menggunakan `SANXNN_API_BASE_URL` dan `SANXNN_API_TOKEN` di server Cineon sesuai [TRD](TRD.md). Variabel tersebut berlaku setelah klien gateway diimplementasikan.
 
-## Project structure
+## Dokumentasi
 
-```
-src/
-  app/            # Next.js App Router
-    page.tsx      # Homepage
-    layout.tsx    # Root layout
-    globals.css   # Design tokens & base styles
-  components/
-    ui/           # Shared UI components
-  lib/
-    prisma.ts     # Prisma client singleton
-    tmdb.ts       # TMDB API abstraction
-    env.ts        # Server-only env access
-  types/
-    tmdb.ts       # TMDB response types
-prisma/
-  schema.prisma   # Database schema
-  migrations/     # SQL migrations
-```
-
-## Architecture notes
-
-- **TMDB is the source of truth for metadata.** The local database only stores
-  user-owned data: accounts, favorites, watchlist, watch history. TMDB IDs
-  are referenced; full metadata is fetched on demand.
-- **Server Components by default.** Only the navigation header is a Client
-  Component (it uses `usePathname`).
-- **TMDB responses are cached** for one hour via Next.js fetch revalidation.
-- **Secret isolation:** `env.ts` is server-only and throws on client import.
-  All TMDB calls route through `lib/tmdb.ts` so the API key is never exposed.
-
-## Production migration to PostgreSQL
-
-1. Edit `prisma/schema.prisma` and set `provider = "postgresql"`.
-2. Update `DATABASE_URL` in `.env`.
-3. Run `npm run db:migrate` to create the first Postgres migration.
+| Dokumen | Isi |
+|---|---|
+| [PRD](PRD.md) | Tujuan, cakupan Guest Mode, dan kriteria rilis |
+| [TRD](TRD.md) | Arsitektur, kontrak API, pemutaran, dan verifikasi |
+| [Ringkasan proyek](docs-context/project-overview.md) | Konteks dan alur utama Cineon |
+| [Arsitektur](docs-context/architecture.md) | Batas sistem dan akses |
+| [Standar kode](docs-context/code-standards.md) | Konvensi JavaScript, Next.js, dan UI |
+| [Konteks UI](docs-context/ui-context.md) | Tema, bahasa, tata letak, dan ambient mode |
+| [Alur implementasi](docs-context/ai-workflow-rules.md) | Panduan kerja berdasarkan spesifikasi |
+| [Tracker](docs-context/progress-tracker.md) | Kemajuan dan keputusan yang masih terbuka |
