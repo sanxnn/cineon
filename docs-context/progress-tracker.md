@@ -2,7 +2,7 @@
 
 ## Fase dan tujuan
 
-Perencanaan rilis Guest Mode. Tujuan berikutnya adalah fondasi aplikasi baru berbasis JavaScript dan Next.js, dengan koneksi metadata melalui server.
+Implementasi Guest Mode. Fondasi aplikasi baru sudah memakai JavaScript dan Next.js, dengan koneksi metadata melalui server.
 
 ## Selesai
 
@@ -10,17 +10,28 @@ Perencanaan rilis Guest Mode. Tujuan berikutnya adalah fondasi aplikasi baru ber
 - Setup OpenAPI Sanxnn di workspace pada commit `a068c7b`. Delapan tes otomatis lulus dan 13 rute metadata mengembalikan HTTP 200 pada pengujian langsung menggunakan TMDB.
 - PRD, TRD, dan dokumen konteks ditulis.
 
+- Fondasi P0 dibuat pada branch lokal `cineon-rebuild`. Root mengarah ke `/id` dan bahasa Inggris tersedia di `/en`.
+- Katalog, pencarian, detail, dan rute tonton memakai data gateway. Pilihan musim memakai daftar gateway jika ada, dengan input nomor musim sebagai fallback sementara.
+- Tema gelap Stitch menjadi default, warna tombol utama disesuaikan untuk kontras teks, dan pemutar menyediakan ambient berbasis artwork serta tindakan coba lagi.
+
+## Verifikasi rebuild lokal
+
+- Lint dan build produksi lulus.
+- Smoke test memakai data TMDB asli melalui gateway lokal. Rute episode yang tidak ada mengembalikan HTTP 404.
+- Skenario Chromium pada lebar 1440 dan 390 piksel lulus untuk pencarian, detail serial, pemilihan episode, pergantian bahasa, tema, dan ambient.
+- Token gateway absen dari sampel HTML dan aset JavaScript build.
+- Proxy workspace menolak koneksi VidSrc dengan HTTP 403. Pemutaran aktual dan fullscreen belum diverifikasi.
+
 ## Berikutnya
 
-1. Inisialisasi aplikasi Next.js dan lockfile. Verifikasi konfigurasi klien gateway server-only.
-2. Buat kamus UI dan fondasi token desain. Bangun beranda, katalog, dan pencarian.
-3. Konfirmasi daftar musim dengan pengelola gateway. Bangun detail, trailer, dan pemutar guest.
-4. Uji demo desktop dan ponsel dalam dua bahasa, lalu ulangi smoke test dari deployment yang dipakai showcase.
+1. **P0** Konfirmasi dan verifikasi kontrak daftar musim di deployment gateway.
+2. **P0** Verifikasi film dan episode benar-benar diputar melalui embed pada desktop dan ponsel. Uji kegagalan sumber dan fullscreen.
+3. **P1** Review visual terhadap Stitch, navigasi keyboard, dan kedua bahasa. Ulangi smoke test terhadap gateway HTTPS untuk showcase.
 
 ## Keputusan terbuka
 
 - Kontrak daftar musim pada detail serial.
-- Palet, font, pustaka UI, dan tema awal.
+- Review palet Stitch dan tipografi akhir.
 - Implementasi ambient mode dan kebutuhan penyedia video cadangan.
 - Ketersediaan embed dan izin penayangan judul demo, serta hasil verifikasi playback di browser.
 

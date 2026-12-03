@@ -1,0 +1,26 @@
+export const messages = {
+  id: {
+    home: "Beranda", movies: "Film", tv: "Serial", search: "Cari", searchHint: "Cari film atau serial",
+    film: "Film", series: "Serial", all: "Semua", genres: "Semua genre", sort: "Urutkan",
+    popular: "Paling populer", lessPopular: "Kurang populer", rated: "Rating tertinggi", filter: "Terapkan",
+    trendingMovies: "Film lagi tren", trendingTv: "Serial lagi tren", details: "Lihat detail", watch: "Tonton",
+    empty: "Belum ada hasil di halaman ini.", unavailable: "Layanan sedang tidak tersedia.", retry: "Coba lagi",
+    invalid: "Periksa kembali filter atau kata pencarian.", previous: "Sebelumnya", next: "Berikutnya",
+    season: "Musim", episodes: "Episode", seasonsUnavailable: "Daftar musim belum tersedia. Kamu bisa membuka musim dengan nomornya.",
+    openSeason: "Buka musim", cast: "Pemeran", trailer: "Trailer", back: "Kembali ke detail", loading: "Memuat…",
+    playerFailed: "Pemutar belum dapat dimuat.", ambient: "Cahaya sekitar", theme: "Tema terang", skip: "Lewati ke konten",
+    notFound: "Halaman tidak ditemukan", attribution: "Produk ini menggunakan API TMDB dan tidak didukung atau disertifikasi oleh TMDB.",
+  },
+  en: {
+    home: "Home", movies: "Movies", tv: "Series", search: "Search", searchHint: "Search movies or series",
+    film: "Movie", series: "Series", all: "All", genres: "All genres", sort: "Sort",
+    popular: "Most popular", lessPopular: "Least popular", rated: "Top rated", filter: "Apply",
+    trendingMovies: "Trending movies", trendingTv: "Trending series", details: "View details", watch: "Watch",
+    empty: "No results on this page.", unavailable: "The service is temporarily unavailable.", retry: "Try again",
+    invalid: "Check your filters or search term.", previous: "Previous", next: "Next",
+    season: "Season", episodes: "Episodes", seasonsUnavailable: "The season list is unavailable. You can open a season by number.",
+    openSeason: "Open season", cast: "Cast", trailer: "Trailer", back: "Back to details", loading: "Loading…",
+    playerFailed: "The player could not load.", ambient: "Ambient lighting", theme: "Light theme", skip: "Skip to content",
+    notFound: "Page not found", attribution: "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+  },
+}

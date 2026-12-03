@@ -4,7 +4,7 @@ Cineon adalah website streaming film dan serial yang dikembangkan sebagai proyek
 
 ## Status proyek
 
-**Rebuild berada pada tahap perencanaan.** Branch `main` masih memuat aplikasi referensi berbasis Next.js, TypeScript, dan Tailwind CSS yang mengambil metadata dari TMDB di sisi server. Implementasi baru dirancang dari nol menggunakan JavaScript dan Next.js App Router.
+**Rebuild Guest Mode sedang berjalan.** Aplikasi baru menggunakan JavaScript dan Next.js App Router serta mengambil metadata OpenAPI Sanxnn di sisi server. Daftar musim lengkap dan verifikasi pemutaran masih dalam pengerjaan.
 
 ### Target rilis pertama
 
@@ -19,23 +19,16 @@ Akun, favorit, dan watchlist lintas perangkat masuk fase berikutnya. Kontrak daf
 
 Server Next.js mengakses OpenAPI Sanxnn menggunakan token khusus Cineon. Kredensial TMDB berada di gateway. Integrasi pemutaran memakai penyedia embed secara terpisah dari alur metadata. Rilis Guest Mode dirancang berjalan tanpa basis data. [Rancangan teknis](TRD.md)
 
-## Menjalankan aplikasi yang ada di main
+## Menjalankan rebuild secara lokal
 
-Gunakan Node.js 20.9 atau lebih baru dan npm.
+Gunakan Node.js 24 sesuai `.nvmrc` dan npm. Jalankan [OpenAPI Sanxnn](https://github.com/sanxnn/OpenAPI) lebih dulu.
 
 ```bash
-git clone https://github.com/sanxnn/cineon.git
-cd cineon
 npm ci
+cp .env.example .env.local
 ```
 
-Buat file `.env.local` di root repo dan isi dengan API key v3 TMDB untuk aplikasi referensi.
-
-```dotenv
-TMDB_API_KEY=your_tmdb_api_key
-```
-
-Jalankan `npm run dev`, lalu buka [localhost:3000](http://localhost:3000).
+Isi `SANXNN_API_BASE_URL` dengan origin gateway dan `SANXNN_API_TOKEN` dengan token aplikasi Cineon. Simpan kredensial TMDB di konfigurasi gateway. Jalankan `npm run dev` dan buka [localhost:3000](http://localhost:3000).
 
 | Perintah | Kegunaan |
 |---|---|
@@ -43,8 +36,6 @@ Jalankan `npm run dev`, lalu buka [localhost:3000](http://localhost:3000).
 | `npm run lint` | Memeriksa kode dengan ESLint |
 | `npm run build` | Membuat build produksi |
 | `npm run start` | Menjalankan build produksi |
-
-Rebuild akan menggunakan `SANXNN_API_BASE_URL` dan `SANXNN_API_TOKEN` di server Cineon sesuai [TRD](TRD.md). Variabel tersebut berlaku setelah klien gateway diimplementasikan.
 
 ## Dokumentasi
 
