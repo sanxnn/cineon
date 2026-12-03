@@ -20,7 +20,7 @@ Gunakan Netflix, Disney+, dan Prime Video untuk referensi hierarki banner, deret
 - Beranda memprioritaskan banner yang dapat dipilih dan deretan poster yang bisa digulir. Kartu tetap dapat dikenali saat gambar tidak tersedia.
 - Katalog dan pencarian mempertahankan konteks filter dan halaman di URL. Status memuat, kosong, dan gagal memiliki tampilan berbeda.
 - Detail menempatkan tindakan Tonton dan pilihan musim atau episode dekat informasi judul. Bagian kredit dan trailer dapat dimuat terpisah.
-- Halaman tonton memberi prioritas pada video dan kontrol. Daftar episode berada di samping video pada desktop lebar dan ditumpuk pada ponsel. Pemilih sumber menampilkan FrameXTV sebagai default dan enam alternatif. Ambient berbasis artwork adalah usulan awal. Pengguna dapat mematikannya. Lapisan dekoratif tidak menangkap input.
+- Halaman tonton memberi prioritas pada video dan kontrol. Daftar episode berada di samping video pada desktop lebar dan ditumpuk pada ponsel. Pemilih sumber menampilkan FrameXTV sebagai default dan enam alternatif. Ambient memakai cahaya dekoratif dari artwork judul. Pengguna dapat mematikannya. Lapisan dekoratif tidak menangkap input.
 - Pertahankan posisi halaman saat mengganti bahasa. Uji panjang teks Indonesia dan Inggris, navigasi keyboard, dan pengurangan gerakan.
 - Tunda gambar di luar viewport dan tetapkan rasio banner, poster, serta pemutar untuk mengurangi pergeseran layout.
 

@@ -10,7 +10,7 @@ Cineon dibangun dari nol menggunakan JavaScript dan Next.js. Kedua repo Cineon t
 
 Pengunjung dapat membuka Cineon, menemukan judul, dan menonton langsung tanpa membuat akun. Beranda mengutamakan banner dan poster untuk membantu pengunjung memilih tontonan. Pencarian menyediakan jalur langsung bagi pengunjung yang sudah tahu judulnya. Tampilan pemutar memberi ruang pada video dan kontrol yang relevan.
 
-Cineon dirancang untuk web responsif. Bahasa Indonesia menjadi default dan pengguna dapat beralih ke bahasa Inggris. Pilihan bahasa berlaku pada navigasi, kontrol, pesan kesalahan, dan status fitur. Jika terjemahan metadata belum tersedia, usulannya adalah menampilkan judul atau sinopsis yang dikembalikan gateway.
+Cineon dirancang untuk web responsif. Bahasa Indonesia menjadi default dan pengguna dapat beralih ke bahasa Inggris. Pilihan bahasa berlaku pada navigasi, kontrol, pesan kesalahan, dan status fitur. Judul dan sinopsis memakai bahasa metadata yang tersedia dari gateway.
 
 ## 2. Cakupan rilis pertama
 
@@ -35,7 +35,7 @@ Watchlist dan favorit membutuhkan akun dan tersinkron saat pengguna berpindah pe
 
 ## 4. Integrasi dan dependensi
 
-**Metadata.** Browser mengakses server Next.js. Server Cineon memakai token gateway untuk mengakses OpenAPI Sanxnn, dan gateway menyimpan kredensial TMDB. Beranda, katalog, pencarian, detail, dan daftar episode memakai kontrak gateway yang sama. Seluruh 13 rute metadata sudah diuji dengan data TMDB asli di workspace. Integrasi dari aplikasi Cineon baru dan akses dari deployment publik menjadi bagian verifikasi rilis.
+**Metadata.** Browser mengakses server Next.js. Server Cineon memakai token gateway untuk mengakses OpenAPI Sanxnn, dan gateway menyimpan kredensial TMDB. Beranda, katalog, pencarian, detail, dan daftar episode memakai kontrak gateway yang sama. Seluruh 13 rute metadata sudah diuji dengan data TMDB asli di workspace. Cineon juga telah diuji terhadap gateway HTTPS produksi dari workspace. Uji dari deployment showcase tetap menjadi kriteria rilis.
 
 **Pemutaran.** Integrasi pemutar terpisah dari metadata. Identitas film dan episode dipetakan ke sumber yang sesuai melalui pilihan sumber pemutaran. FrameXTV menjadi default. Ketersediaan judul serta izin penggunaan dan penayangan perlu diverifikasi untuk kebutuhan showcase. Kompatibilitas dan ketersediaan sumber alternatif perlu diverifikasi. [Daftar sumber](docs-context/playback-providers.md)
 
@@ -47,7 +47,6 @@ Watchlist dan favorit membutuhkan akun dan tersinkron saat pengguna berpindah pe
 
 ## 6. Keputusan desain yang masih terbuka
 
-- Palet dan font final.
-- Tema awal ketika pengguna belum menyimpan preferensi.
-- Implementasi akhir ambient mode.
+- Review visual lanjutan dengan Inter Variable dan tema gelap sebagai default.
+- Validasi ambient berbasis artwork pada perangkat demo.
 - Ketersediaan pemutaran dan kompatibilitas embed tiap sumber.

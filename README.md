@@ -15,20 +15,30 @@ Cineon adalah website streaming film dan serial yang dikembangkan sebagai proyek
 
 Akun, favorit, dan watchlist lintas perangkat masuk fase berikutnya. Pemilih musim lengkap memerlukan versi gateway yang menyertakan `seasons` pada detail serial.
 
-## Arsitektur target
+## Arsitektur
 
 Server Next.js mengakses OpenAPI Sanxnn menggunakan token khusus Cineon. Kredensial TMDB berada di gateway. Integrasi pemutaran memakai penyedia embed secara terpisah dari alur metadata. Rilis Guest Mode dirancang berjalan tanpa basis data. [Rancangan teknis](TRD.md)
 
 ## Menjalankan rebuild secara lokal
 
-Gunakan Node.js 24 sesuai `.nvmrc` dan npm. Konfigurasi contoh mengarah ke gateway produksi. [OpenAPI Sanxnn](https://api.sanxnn.my.id/docs)
+Gunakan Node.js 24 sesuai `.nvmrc` dan npm. Contoh berikut memakai nvm untuk memilih versi yang sudah terpasang. Konfigurasi contoh mengarah ke gateway produksi. [OpenAPI Sanxnn](https://api.sanxnn.my.id/docs)
 
 ```bash
+git clone --branch cineon-rebuild https://github.com/sanxnn/cineon.git
+cd cineon
+nvm use
 npm ci
-cp .env.example .env.local
+cp -n .env.example .env.local
 ```
 
-Isi `SANXNN_API_BASE_URL` dengan origin gateway dan `SANXNN_API_TOKEN` dengan token aplikasi Cineon. Simpan kredensial TMDB di konfigurasi gateway. Jalankan `npm run dev` dan buka [localhost:3000](http://localhost:3000).
+Edit `.env.local` dan isi token aplikasi Cineon. Gunakan origin produksi dari template atau origin gateway uji yang sesuai dengan token.
+
+```dotenv
+SANXNN_API_BASE_URL=https://api.sanxnn.my.id
+SANXNN_API_TOKEN=
+```
+
+Jalankan `npm run dev` dan buka [localhost:3000](http://localhost:3000). Untuk deployment HTTPS dan parameter smoke test, ikuti [panduan konfigurasi](docs-context/configuration.md).
 
 | Perintah | Kegunaan |
 |---|---|
@@ -36,6 +46,7 @@ Isi `SANXNN_API_BASE_URL` dengan origin gateway dan `SANXNN_API_TOKEN` dengan to
 | `npm run lint` | Memeriksa kode dengan ESLint |
 | `npm run build` | Membuat build produksi |
 | `npm run start` | Menjalankan build produksi |
+| `npm run test:smoke` | Menjalankan uji alur guest dengan Chromium |
 
 ## Smoke test deployment
 
@@ -58,4 +69,6 @@ Gunakan URL deployment untuk menguji build yang dipublikasikan. Smoke test menca
 | [Standar kode](docs-context/code-standards.md) | Konvensi JavaScript, Next.js, dan UI |
 | [Konteks UI](docs-context/ui-context.md) | Tema, bahasa, tata letak, dan ambient mode |
 | [Alur implementasi](docs-context/ai-workflow-rules.md) | Panduan kerja berdasarkan spesifikasi |
+| [Konfigurasi dan deployment](docs-context/configuration.md) | Variabel server, template env, dan setup host uji |
+| [Sumber pemutaran](docs-context/playback-providers.md) | FrameXTV, alternatif, dan matriks pengujian |
 | [Tracker](docs-context/progress-tracker.md) | Kemajuan dan keputusan yang masih terbuka |

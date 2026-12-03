@@ -2,7 +2,7 @@
 
 ## Fase dan tujuan
 
-Implementasi Guest Mode. Fondasi aplikasi baru sudah memakai JavaScript dan Next.js, dengan koneksi metadata melalui server.
+Guest Mode tersedia di branch GitHub `cineon-rebuild`. Metadata menggunakan OpenAPI Sanxnn produksi. Deployment HTTPS Cineon dan pemutaran aktual masih terbuka.
 
 ## Selesai
 
@@ -25,7 +25,7 @@ Implementasi Guest Mode. Fondasi aplikasi baru sudah memakai JavaScript dan Next
 
 - Detail OpenAPI lokal mengembalikan daftar musim terverifikasi dari TMDB, termasuk musim spesial 0. Cineon memakai daftar tersebut dan memilih musim reguler pertama secara default.
 
-## Pemeriksaan showcase · 3 Desember 2026
+## Pemeriksaan awal showcase · 3 Desember 2026
 
 - Gateway lokal siap dan kontrak daftar musim tersedia pada commit OpenAPI `a4878c7`. Gateway target via HTTPS mengembalikan 404 untuk readiness, skema dan detail serial. Akses deployment showcase diperlukan untuk menerapkan dan memeriksa commit tersebut.
 - PLAY-01 dan PLAY-02 sudah dicoba di Chromium. Seluruh origin iframe gagal dengan `ERR_CERT_AUTHORITY_INVALID`. Pemutaran dan fullscreen masih terbuka. [Matriks sumber](playback-providers.md)
@@ -68,6 +68,6 @@ Implementasi Guest Mode. Fondasi aplikasi baru sudah memakai JavaScript dan Next
 
 ## Keputusan yang tercatat
 
-Rilis pertama memakai Guest Mode, metadata server-to-server melalui OpenAPI Sanxnn, Indonesia sebagai bahasa default, serta FrameXTV sebagai sumber default. Prefiks bahasa dan ambient berbasis artwork adalah usulan TRD. Pengujian gateway sebelumnya dilakukan di workspace dengan Redis dinonaktifkan. Deployment publik belum diverifikasi.
+Rilis pertama memakai Guest Mode, metadata server-to-server melalui OpenAPI Sanxnn, Indonesia sebagai bahasa default, serta FrameXTV sebagai sumber default. Prefiks bahasa dan ambient berbasis artwork sudah diterapkan. Pengujian gateway sebelumnya dilakukan di workspace dengan Redis dinonaktifkan. Deployment publik belum diverifikasi.
 
-[PRD](../PRD.md) · [TRD](../TRD.md)
+[PRD](../PRD.md) · [TRD](../TRD.md) · [Konfigurasi deployment](configuration.md)

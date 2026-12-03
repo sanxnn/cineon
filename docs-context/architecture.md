@@ -23,4 +23,4 @@
 4. Gunakan cache gateway pada tahap awal sesuai TRD. Log operasi, status, waktu, dan request ID bila tersedia, dengan redaksi kredensial.
 5. Gateway produksi melayani lookup musim per nomor. Cineon menampilkan input nomor musim hingga detail serial menyediakan daftar `seasons`. Bahasa metadata mengikuti data yang tersedia dari gateway.
 
-[TRD dan pemetaan endpoint](../TRD.md)
+[TRD dan pemetaan endpoint](../TRD.md) · [Konfigurasi dan deployment](configuration.md)
