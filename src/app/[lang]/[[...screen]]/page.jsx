@@ -115,21 +115,23 @@ async function Detail({ lang, t, kind, id, query }) {
   if (!main.data) return <Status result={main} t={t} />
   const series = kind === "tv"
   const seasons = Array.isArray(main.data.seasons) ? main.data.seasons.filter((s) => Number.isInteger(s?.season_number) && s.season_number >= 0) : []
-  const season = integer(query.season ?? String(seasons[0]?.season_number ?? 1), 0)
-  const episodes = series && season !== null ? await optional(gateway.season(id, season)) : null
+  const defaultSeason = seasons.find((entry) => entry.season_number > 0) ?? seasons[0]
+  const season = integer(query.season ?? String(defaultSeason?.season_number ?? 1), 0)
+  const validSeason = season !== null && (!seasons.length || seasons.some((entry) => entry.season_number === season))
+  const episodes = series && validSeason ? await optional(gateway.season(id, season)) : null
   const trailer = videos.data?.find((video) => video.site === "YouTube" && video.type === "Trailer" && /^[\w-]{11}$/.test(video.key))
   return <>
     <Hero item={main.data} lang={lang} t={t} detail />
     {series && <section className="section">
       <h2>{t.episodes}</h2>
       <form className="filters" key={season} action={`/${lang}/tv/${id}`}>
-        {seasons.length ? <select name="season" aria-label={t.season} defaultValue={season}>
+        {seasons.length ? <select name="season" aria-label={t.season} defaultValue={validSeason ? season : defaultSeason?.season_number}>
           {seasons.map((s) => <option key={s.season_number} value={s.season_number}>{typeof s.title === "string" ? s.title : `${t.season} ${s.season_number}`}</option>)}
         </select> : <input name="season" type="number" min="0" step="1" required aria-label={t.season} defaultValue={season ?? ""} />}
         <button>{t.openSeason}</button>
       </form>
       {seasons.length === 0 && <p className="muted">{t.seasonsUnavailable}</p>}
-      {season === null && <p>{t.invalid}</p>}
+      {!validSeason && <p role="status">{t.invalid}</p>}
       {episodes?.error?.status === 404 ? <p>{t.notFound}</p> : episodes?.error && <Status result={episodes} t={t} />}
       {episodes?.data && <ol className="episodes">{episodes.data.episodes.map((ep) => <li key={ep.episode_number}><Link href={watchHref(lang, id, season, ep.episode_number)}><span>{ep.episode_number}. {ep.title}</span><span>▶ {t.watch}</span></Link></li>)}</ol>}
     </section>}

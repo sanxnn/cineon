@@ -22,15 +22,16 @@ Implementasi Guest Mode. Fondasi aplikasi baru sudah memakai JavaScript dan Next
 - Token gateway absen dari sampel HTML dan aset JavaScript build.
 - Proxy workspace menolak koneksi VidSrc dengan HTTP 403. Pemutaran aktual dan fullscreen belum diverifikasi.
 
+- Detail OpenAPI lokal mengembalikan daftar musim terverifikasi dari TMDB, termasuk musim spesial 0. Cineon memakai daftar tersebut dan memilih musim reguler pertama secara default.
+
 ## Berikutnya
 
-1. **P0** Konfirmasi dan verifikasi kontrak daftar musim di deployment gateway.
+1. **P0** Terapkan kontrak daftar musim yang sudah terverifikasi di workspace pada deployment gateway showcase.
 2. **P0** Verifikasi film dan episode benar-benar diputar melalui embed pada desktop dan ponsel. Uji kegagalan sumber dan fullscreen.
 3. **P1** Review visual terhadap Stitch, navigasi keyboard, dan kedua bahasa. Ulangi smoke test terhadap gateway HTTPS untuk showcase.
 
 ## Keputusan terbuka
 
-- Kontrak daftar musim pada detail serial.
 - Review palet Stitch dan tipografi akhir.
 - Implementasi ambient mode dan kebutuhan penyedia video cadangan.
 - Ketersediaan embed dan izin penayangan judul demo, serta hasil verifikasi playback di browser.

@@ -4,7 +4,7 @@ Cineon adalah website streaming film dan serial yang dikembangkan sebagai proyek
 
 ## Status proyek
 
-**Rebuild Guest Mode sedang berjalan.** Aplikasi baru menggunakan JavaScript dan Next.js App Router serta mengambil metadata OpenAPI Sanxnn di sisi server. Daftar musim lengkap dan verifikasi pemutaran masih dalam pengerjaan.
+**Rebuild Guest Mode sedang berjalan.** Aplikasi baru menggunakan JavaScript dan Next.js App Router serta mengambil metadata OpenAPI Sanxnn di sisi server. Daftar musim lengkap sudah teruji dengan gateway lokal. Deployment gateway dan verifikasi pemutaran masih terbuka.
 
 ### Target rilis pertama
 
@@ -13,7 +13,7 @@ Cineon adalah website streaming film dan serial yang dikembangkan sebagai proyek
 - Bahasa Indonesia sebagai default dengan pilihan bahasa Inggris.
 - OpenAPI Sanxnn `/v1` untuk metadata dan VidSrc sebagai penyedia awal pemutaran.
 
-Akun, favorit, dan watchlist lintas perangkat masuk fase berikutnya. Kontrak daftar musim masih perlu disepakati agar pemilih musim dapat menampilkan seluruh musim yang tersedia.
+Akun, favorit, dan watchlist lintas perangkat masuk fase berikutnya. Pemilih musim lengkap memerlukan versi gateway yang menyertakan `seasons` pada detail serial.
 
 ## Arsitektur target
 
