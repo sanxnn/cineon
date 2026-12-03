@@ -9,7 +9,7 @@
 Cineon dibangun sebagai aplikasi web baru menggunakan JavaScript ES Modules, React, dan Next.js App Router pada runtime Node.js. Gunakan rilis stabil yang masih didukung, pin versi runtime, dan commit lockfile saat inisialisasi. Versi dari repo lama tidak menjadi acuan pemilihan dependensi.
 
 - **Metadata** mengalir dari browser ke server Next.js, lalu ke OpenAPI Sanxnn `/v1` dan TMDB. Server Components memanggil klien gateway secara internal. Pencarian awal memakai URL dan render server sehingga tidak memerlukan endpoint proxy terpisah.
-- **Pemutaran** dimuat dari penyedia embed melalui browser setelah pengguna membuka halaman tonton. VidSrc menjadi integrasi awal, dengan pemetaan sumber di modul penyedia.
+- **Pemutaran** dimuat dari penyedia embed melalui browser setelah pengguna membuka halaman tonton. FrameXTV menjadi default, dengan enam sumber alternatif yang dipilih manual. Registry provider mendefinisikan URL dan origin CSP. [Kontrak pemutaran](docs-context/playback-providers.md)
 - **Preferensi guest** mencakup bahasa, tema, dan ambient mode. Simpan preferensi tema dan ambient di cookie atau penyimpanan browser. Guest Mode berjalan tanpa basis data. Autentikasi, watchlist, favorit, dan sinkronisasi akun masuk fase selanjutnya.
 
 ## 2. Rute dan pembagian kode
@@ -44,7 +44,7 @@ Gunakan pasangan `media_type` dan `id` sebagai identitas kartu dan penentu tauta
 
 ### Prasyarat daftar musim
 
-Detail serial saat ini berisi ringkasan dan `genre_ids`. Gateway memiliki lookup musim berdasarkan nomor, tetapi tidak menyediakan daftar musim suatu serial. Agar pemilih musim PRD bisa berfungsi untuk seluruh katalog, usulkan penambahan field opsional `seasons` pada detail serial, berisi minimal `season_number` dan `title`. Konfirmasi kontrak dengan pengelola OpenAPI sebelum implementasi. Lookup episode tetap memakai endpoint musim yang ada. Kriteria demo pemilihan musim bergantung pada tersedianya daftar ini.
+OpenAPI cabang `cineon-season-catalog` menambahkan `seasons` pada detail serial. Setiap entri berisi `season_number` dan `title`. Cineon memilih musim reguler pertama secara default dan tetap menampilkan musim spesial bernomor 0. Lookup episode memakai endpoint musim. Gateway versi sebelumnya masih dapat digunakan dengan input nomor musim. Kontrak baru telah diuji di workspace dan masih perlu diterapkan pada deployment showcase.
 
 ### Bahasa dan metadata
 
@@ -78,7 +78,7 @@ Log server memuat nama operasi, status, durasi, dan request ID gateway bila ters
 - Rendarkan iframe hanya di halaman tonton. Uji izin fullscreen, navigasi, dan aturan pembatasan iframe dengan penyedia yang aktif. Peristiwa `load` menandakan frame dimuat. Status video berhasil diputar memerlukan sinyal resmi penyedia atau verifikasi manual. Sediakan jalur coba lagi dan kembali ke detail bila penyedia tidak mengirim status kesalahan.
 - Implementasikan tema dengan CSS custom properties dan komponen bersama. Usulan awal ambient mode memakai lapisan cahaya dekoratif dari artwork yang tidak menangkap interaksi. Hormati `prefers-reduced-motion` dan sediakan toggle.
 - Prioritaskan gambar banner utama. Tunda pemuatan gambar di luar viewport dan tetapkan rasio banner, poster, serta pemutar untuk mengurangi pergeseran layout.
-- Verifikasi ketersediaan, kompatibilitas embed dan izin penayangan untuk judul showcase. Penyedia cadangan dan tema awal masih terbuka.
+- Verifikasi ketersediaan, kompatibilitas embed dan izin penayangan untuk judul showcase. Verifikasi setiap sumber sesuai matriks pemutaran. Tema awal masih terbuka.
 
 ## 6. Verifikasi dan urutan implementasi
 
@@ -87,4 +87,4 @@ Log server memuat nama operasi, status, durasi, dan request ID gateway bila ters
 3. **Detail dan tonton.** Pastikan daftar musim tersedia di gateway. Uji detail dengan kredit atau trailer gagal, pemilihan musim 0, validasi episode, serta akses rute tonton langsung. Verifikasi secara manual satu film dan satu episode benar-benar diputar tanpa akun.
 4. **Showcase.** Jalankan alur dari beranda ke film dan dari pencarian ke episode pada desktop dan viewport ponsel. Uji navigasi keyboard, bahasa Indonesia dan Inggris, dark mode, ambient mode, preferensi gerakan, dan pesan ketika penyedia gagal. Pastikan kredensial absen dari bundle dan respons browser. Ulangi smoke test terhadap gateway HTTPS dari deployment Cineon.
 
-Dokumen ini menetapkan rancangan teknis. Kontrak tambahan daftar musim, pilihan versi runtime dan dependensi, serta verifikasi penyedia merupakan pekerjaan implementasi yang masih perlu dituntaskan.
+Dokumen ini menetapkan rancangan teknis. Deployment kontrak daftar musim dan verifikasi pemutaran aktual masih perlu dituntaskan.

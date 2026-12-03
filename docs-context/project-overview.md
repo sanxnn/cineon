@@ -14,7 +14,7 @@ Beranda atau katalog → pilih judul → baca detail → pilih musim dan episode
 
 ## Cakupan
 
-Rilis guest meliputi banner, katalog, pencarian, detail, trailer jika tersedia, pemilihan episode, dan pemutaran melalui VidSrc sebagai penyedia awal. Watchlist dan favorit lintas perangkat masuk fase akun. Riwayat dan progres lintas perangkat masih terbuka.
+Rilis guest meliputi banner, katalog, pencarian, detail, trailer jika tersedia, pemilihan episode, dan pemutaran melalui FrameXTV secara default dengan enam sumber alternatif. Watchlist dan favorit lintas perangkat masuk fase akun. Riwayat dan progres lintas perangkat masih terbuka. [Daftar sumber](playback-providers.md)
 
 Demo rilis mencakup satu film dan satu episode yang benar-benar diputar, pergantian bahasa di desktop dan ponsel, serta keadaan ketika metadata atau sumber video tidak tersedia.
 

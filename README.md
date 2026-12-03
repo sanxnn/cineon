@@ -4,16 +4,16 @@ Cineon adalah website streaming film dan serial yang dikembangkan sebagai proyek
 
 ## Status proyek
 
-**Rebuild berada pada tahap perencanaan.** Branch `main` masih memuat aplikasi referensi berbasis Next.js, TypeScript, dan Tailwind CSS yang mengambil metadata dari TMDB di sisi server. Implementasi baru dirancang dari nol menggunakan JavaScript dan Next.js App Router.
+**Rebuild Guest Mode sudah diimplementasikan dan diuji di workspace pada branch lokal `cineon-rebuild`.** Branch `main` masih memuat aplikasi referensi berbasis Next.js, TypeScript, dan Tailwind CSS yang mengambil metadata dari TMDB di sisi server. Implementasi baru dirancang dari nol menggunakan JavaScript dan Next.js App Router.
 
 ### Target rilis pertama
 
 - Guest Mode untuk menjelajahi katalog, mencari judul, memilih episode, dan menonton tanpa akun.
 - Banner, poster, dark mode, dan ambient mode dalam antarmuka responsif.
 - Bahasa Indonesia sebagai default dengan pilihan bahasa Inggris.
-- OpenAPI Sanxnn `/v1` untuk metadata dan VidSrc sebagai penyedia awal pemutaran.
+- OpenAPI Sanxnn `/v1` untuk metadata dan FrameXTV sebagai sumber pemutaran default, dengan enam opsi manual.
 
-Akun, favorit, dan watchlist lintas perangkat masuk fase berikutnya. Kontrak daftar musim masih perlu disepakati agar pemilih musim dapat menampilkan seluruh musim yang tersedia.
+Akun, favorit, dan watchlist lintas perangkat masuk fase berikutnya. Kontrak daftar musim sudah teruji di gateway lokal. Penerapan kontrak pada deployment showcase dan verifikasi pemutaran aktual masih tercatat di [roadmap](docs-context/progress-tracker.md).
 
 ## Arsitektur target
 
@@ -44,7 +44,7 @@ Jalankan `npm run dev`, lalu buka [localhost:3000](http://localhost:3000).
 | `npm run build` | Membuat build produksi |
 | `npm run start` | Menjalankan build produksi |
 
-Rebuild akan menggunakan `SANXNN_API_BASE_URL` dan `SANXNN_API_TOKEN` di server Cineon sesuai [TRD](TRD.md). Variabel tersebut berlaku setelah klien gateway diimplementasikan.
+Rebuild akan menggunakan `SANXNN_API_BASE_URL` dan `SANXNN_API_TOKEN` di server Cineon sesuai [TRD](TRD.md). Variabel ini digunakan oleh implementasi rebuild di workspace.
 
 ## Dokumentasi
 
@@ -57,4 +57,5 @@ Rebuild akan menggunakan `SANXNN_API_BASE_URL` dan `SANXNN_API_TOKEN` di server 
 | [Standar kode](docs-context/code-standards.md) | Konvensi JavaScript, Next.js, dan UI |
 | [Konteks UI](docs-context/ui-context.md) | Tema, bahasa, tata letak, dan ambient mode |
 | [Alur implementasi](docs-context/ai-workflow-rules.md) | Panduan kerja berdasarkan spesifikasi |
-| [Tracker](docs-context/progress-tracker.md) | Kemajuan dan keputusan yang masih terbuka |
+| [Roadmap dan tracker](docs-context/progress-tracker.md) | Kemajuan, prioritas, dan kriteria verifikasi rilis |
+| [Sumber pemutaran](docs-context/playback-providers.md) | Daftar sumber, pola URL embed, dan hasil pengujian |
