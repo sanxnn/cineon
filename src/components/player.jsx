@@ -1,14 +1,19 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 function Frame({ src, title, t }) {
   const [state, setState] = useState("loading")
+  useEffect(() => {
+    const timeout = setTimeout(() => setState((current) => current === "loading" ? "slow" : current), 10000)
+    return () => clearTimeout(timeout)
+  }, [])
+
   return <>
     <iframe src={src} title={title} allow="fullscreen; picture-in-picture; encrypted-media" allowFullScreen
       sandbox="allow-scripts allow-same-origin allow-presentation" referrerPolicy="origin"
       onLoad={() => setState("loaded")} onError={() => setState("failed")} />
-    {state !== "loaded" && <p role="status">{state === "loading" ? t.loading : t.playerFailed}</p>}
+    {(state === "loading" || state === "failed") && <p role="status">{state === "loading" ? t.loading : t.playerFailed}</p>}
   </>
 }
 
@@ -26,12 +31,13 @@ export default function Player({ sources, title, poster, t }) {
     <div className="controls">
       <label>
         {t.source}{" "}
-        <select value={source.id} onChange={(event) => setSourceId(event.target.value)}>
+        <select aria-describedby="player-help" value={source.id} onChange={(event) => setSourceId(event.target.value)}>
           {sources.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
         </select>
       </label>
       {poster && <button aria-pressed={ambient} onClick={() => setAmbient(!ambient)}>{t.ambient}</button>}
       <button onClick={() => setAttempt(attempt + 1)}>{t.retry}</button>
     </div>
+    <p className="muted" id="player-help">{t.playerHelp}</p>
   </>
 }

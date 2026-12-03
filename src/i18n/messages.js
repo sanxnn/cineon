@@ -8,7 +8,7 @@ export const messages = {
     invalid: "Periksa kembali filter atau kata pencarian.", previous: "Sebelumnya", next: "Berikutnya",
     season: "Musim", episodes: "Episode", seasonsUnavailable: "Daftar musim belum tersedia. Kamu bisa membuka musim dengan nomornya.",
     openSeason: "Buka musim", cast: "Pemeran", trailer: "Trailer", back: "Kembali ke detail", loading: "Memuat…",
-    source: "Sumber video", playerFailed: "Pemutar belum dapat dimuat.", ambient: "Cahaya sekitar", theme: "Tema terang", skip: "Lewati ke konten",
+    source: "Sumber video", playerHelp: "Jika video tidak muncul, coba lagi atau pilih sumber lain.", playerFailed: "Pemutar belum dapat dimuat.", ambient: "Cahaya sekitar", theme: "Tema terang", skip: "Lewati ke konten",
     notFound: "Halaman tidak ditemukan", attribution: "Produk ini menggunakan API TMDB dan tidak didukung atau disertifikasi oleh TMDB.",
   },
   en: {
@@ -20,7 +20,7 @@ export const messages = {
     invalid: "Check your filters or search term.", previous: "Previous", next: "Next",
     season: "Season", episodes: "Episodes", seasonsUnavailable: "The season list is unavailable. You can open a season by number.",
     openSeason: "Open season", cast: "Cast", trailer: "Trailer", back: "Back to details", loading: "Loading…",
-    source: "Video source", playerFailed: "The player could not load.", ambient: "Ambient lighting", theme: "Light theme", skip: "Skip to content",
+    source: "Video source", playerHelp: "If the video does not appear, try again or select another source.", playerFailed: "The player could not load.", ambient: "Ambient lighting", theme: "Light theme", skip: "Skip to content",
     notFound: "Page not found", attribution: "This product uses the TMDB API but is not endorsed or certified by TMDB.",
   },
 }

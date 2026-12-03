@@ -16,6 +16,15 @@ Cineon memakai FrameXTV secara default untuk film dan episode. Enam opsi lain bi
 
 Setelah prefix, rute film memakai `/movie/{tmdbId}` dan rute episode memakai `/tv/{tmdbId}/{season}/{episode}`. Uji HTTP mengikuti redirect pada ID film `157336` dan serial `1399/1/5`. Semua URL berakhir pada origin yang tercantum dan merespons HTML. Pemeriksaan header tidak menemukan `X-Frame-Options` atau CSP pembatas frame pada respons contoh. Ini memverifikasi keterjangkauan dokumen embed. Ketersediaan stream, kompatibilitas sandbox, dan fullscreen memerlukan uji browser aktual. Dua domain VidSrc diperlakukan sebagai pilihan sumber. Independensi infrastrukturnya belum terverifikasi.
 
+## Hasil Chromium melalui halaman tonton
+
+| Cakupan | Film | Episode |
+|---|---|---|
+| FrameXTV · 390 dan 1440 px | TLS gagal | TLS gagal |
+| VidSrc .sh, VidSrc .mov, VidAPI, VidLink, VidNest, Videasy · 1440 px | TLS gagal pada setiap sumber | TLS gagal pada setiap sumber |
+
+Chromium workspace melaporkan `ERR_CERT_AUTHORITY_INVALID` sebelum dokumen iframe dapat diperiksa. PLAY-01 dan PLAY-02 masih memerlukan browser yang mempercayai rantai TLS dan judul demo yang boleh ditayangkan. Pada uji simulasi, tombol coba ulang memuat sumber yang sama dan pergantian sumber mempertahankan episode serta tautan kembali.
+
 ## Batas integrasi
 
 - Registry menentukan URL dan daftar origin CSP secara bersamaan. URL menggunakan ID TMDB tervalidasi. Browser hanya memuat satu iframe aktif. Token metadata tidak dikirim ke penyedia.

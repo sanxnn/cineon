@@ -25,6 +25,13 @@ Implementasi Guest Mode. Fondasi aplikasi baru sudah memakai JavaScript dan Next
 
 - Detail OpenAPI lokal mengembalikan daftar musim terverifikasi dari TMDB, termasuk musim spesial 0. Cineon memakai daftar tersebut dan memilih musim reguler pertama secara default.
 
+## Pemeriksaan showcase · 3 Desember 2026
+
+- Gateway lokal siap dan kontrak daftar musim tersedia pada commit OpenAPI `a4878c7`. Gateway target via HTTPS mengembalikan 404 untuk readiness, skema dan detail serial. Akses deployment showcase diperlukan untuk menerapkan dan memeriksa commit tersebut.
+- PLAY-01 dan PLAY-02 sudah dicoba di Chromium. Seluruh origin iframe gagal dengan `ERR_CERT_AUTHORITY_INVALID`. Pemutaran dan fullscreen masih terbuka. [Matriks sumber](playback-providers.md)
+- Uji simulasi iframe gagal lulus untuk petunjuk pemulihan, coba ulang, pergantian sumber, dan tautan kembali ke detail.
+- Review keyboard dan bahasa lulus pada lebar 390 dan 1440 piksel untuk skip link, pergantian bahasa, serta retensi query pencarian.
+
 ## Berikutnya
 
 1. **P0** Terapkan kontrak daftar musim yang sudah terverifikasi di workspace pada deployment gateway showcase.
