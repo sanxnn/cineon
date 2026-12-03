@@ -2,7 +2,7 @@
 
 ## Tema dan identitas
 
-Gunakan Netflix, Disney+, dan Prime Video untuk referensi hierarki banner, deretan poster, dan perpindahan ke pemutar. Cineon memiliki palet, tipografi, dan komposisi visual sendiri. Dark mode dan ambient mode termasuk cakupan. Tema awal, palet, font, dan pustaka komponen masih terbuka.
+Gunakan Netflix, Disney+, dan Prime Video untuk referensi hierarki banner, deretan poster, dan perpindahan ke pemutar. Cineon memiliki palet, tipografi, dan komposisi visual sendiri. Dark mode dan ambient mode termasuk cakupan. Implementasi saat ini memakai tema gelap secara default, Inter Variable, ikon Lucide, dan aksen tombol yang memenuhi kontras teks normal. Tema terang tetap tersedia sebagai preferensi.
 
 ## Token yang diusulkan
 
@@ -16,10 +16,11 @@ Gunakan Netflix, Disney+, dan Prime Video untuk referensi hierarki banner, deret
 
 ## Tata letak dan perilaku
 
-- Beranda memprioritaskan satu area banner dan deretan poster. Kartu tetap dapat dikenali saat gambar tidak tersedia.
+- Navigasi memakai rail di desktop dan bar horizontal di ponsel. Alur guest menyediakan Beranda, Film, Serial, dan Cari.
+- Beranda memprioritaskan banner yang dapat dipilih dan deretan poster yang bisa digulir. Kartu tetap dapat dikenali saat gambar tidak tersedia.
 - Katalog dan pencarian mempertahankan konteks filter dan halaman di URL. Status memuat, kosong, dan gagal memiliki tampilan berbeda.
 - Detail menempatkan tindakan Tonton dan pilihan musim atau episode dekat informasi judul. Bagian kredit dan trailer dapat dimuat terpisah.
-- Halaman tonton memberi prioritas pada video dan kontrol. Pemilih sumber menampilkan FrameXTV sebagai default dan enam alternatif. Ambient berbasis artwork adalah usulan awal. Pengguna dapat mematikannya. Lapisan dekoratif tidak menangkap input.
+- Halaman tonton memberi prioritas pada video dan kontrol. Daftar episode berada di samping video pada desktop lebar dan ditumpuk pada ponsel. Pemilih sumber menampilkan FrameXTV sebagai default dan enam alternatif. Ambient berbasis artwork adalah usulan awal. Pengguna dapat mematikannya. Lapisan dekoratif tidak menangkap input.
 - Pertahankan posisi halaman saat mengganti bahasa. Uji panjang teks Indonesia dan Inggris, navigasi keyboard, dan pengurangan gerakan.
 - Tunda gambar di luar viewport dan tetapkan rasio banner, poster, serta pemutar untuk mengurangi pergeseran layout.
 

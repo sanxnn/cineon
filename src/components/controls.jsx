@@ -1,6 +1,7 @@
 "use client"
 
 import { usePathname, useRouter } from "next/navigation"
+import { Moon, Sun } from "lucide-react"
 import { useEffect, useState } from "react"
 
 export function Controls({ lang, themeLabel, light }) {
@@ -10,13 +11,13 @@ export function Controls({ lang, themeLabel, light }) {
   const other = lang === "id" ? "en" : "id"
   return <div className="controls">
     <button type="button" onClick={() => router.push(pathname.replace(/^\/(id|en)(?=\/|$)/, "/" + other) + window.location.search)}
-      aria-label={other === "en" ? "English" : "Bahasa Indonesia"}>{other.toUpperCase()}</button>
+      aria-label={other === "en" ? "English" : "Bahasa Indonesia"}><span className="current-language">{lang.toUpperCase()}</span><span aria-hidden="true">{other.toUpperCase()}</span></button>
     <button type="button" aria-label={themeLabel} aria-pressed={isLight} onClick={() => {
       const theme = isLight ? "dark" : "light"
       document.documentElement.dataset.theme = theme
       document.cookie = `cineon_theme=${theme}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`
       setLight(!isLight)
-    }}>{isLight ? "☀" : "☾"}</button>
+    }}>{isLight ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}</button>
   </div>
 }
 

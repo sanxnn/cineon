@@ -39,12 +39,18 @@ Implementasi Guest Mode. Fondasi aplikasi baru sudah memakai JavaScript dan Next
 - **P0 kompatibilitas**. Detail serial produksi belum menyediakan `seasons`. Uji rute Cineon dengan musim spesial 0 berhasil melalui fallback nomor musim.
 - **P1 selesai**. README, TRD, arsitektur, dan template konfigurasi mengikuti keadaan produksi. Token berada di `.env.local` yang diabaikan Git.
 
+## Implementasi frontend Stitch
+
+- Rail desktop, navigasi ponsel, banner pilihan, deretan poster, aksi detail, dan panel episode halaman tonton sudah diterapkan.
+- Artwork memakai rute Cineon terbatas ke CDN TMDB dan ukuran gambar dari kontrak gateway. Route tidak meneruskan kredensial.
+- Build, lint, dan uji Chromium 390/1440 px lulus untuk artwork, skip link, pilihan banner, pencarian sampai halaman tonton episode, bahasa, tema, dan ambient. Uji player memakai iframe simulasi.
+
 ## Berikutnya
 
 1. **P0** Verifikasi pemilih daftar musim setelah OpenAPI produksi menambahkan `seasons`.
 2. **P0 · PLAY-01** Verifikasi pemutaran FrameXTV pada desktop dan ponsel dengan satu film dan satu episode yang boleh ditayangkan. Lulus bila waktu putar bertambah, fullscreen berfungsi, dan kembali ke detail tersedia.
 3. **P1 · PLAY-02** Verifikasi enam sumber alternatif. Catat hasil film dan episode per sumber, termasuk keadaan embed gagal. Pastikan coba ulang mempertahankan sumber aktif dan berpindah sumber tidak mengubah judul atau episode.
-4. **P1** Review visual terhadap Stitch, navigasi keyboard, dan kedua bahasa. Ulangi smoke test terhadap gateway HTTPS untuk showcase.
+4. **P1** Jalankan review visual lanjutan dan smoke test lintas perangkat pada deployment showcase.
 
 ## Keputusan terbuka
 

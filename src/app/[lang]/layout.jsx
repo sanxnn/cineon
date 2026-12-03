@@ -1,4 +1,7 @@
 import Link from "next/link"
+import { Clapperboard } from "lucide-react"
+import "@fontsource-variable/inter"
+import Navigation from "../../components/navigation"
 import { cookies } from "next/headers"
 import { notFound } from "next/navigation"
 import { messages } from "../../i18n/messages"
@@ -16,16 +19,11 @@ export default async function Layout({ children, params }) {
     <body>
       <a className="skip" href="#content">{t.skip}</a>
       <header className="top">
-        <Link className="brand" href={`/${lang}`}>CINE<span>ON</span></Link>
-        <nav aria-label={lang === "id" ? "Navigasi utama" : "Main navigation"}>
-          <Link href={`/${lang}`}>{t.home}</Link>
-          <Link href={`/${lang}/movies`}>{t.movies}</Link>
-          <Link href={`/${lang}/tv`}>{t.tv}</Link>
-          <Link href={`/${lang}/search`}>{t.search}</Link>
-        </nav>
+        <Link className="brand" href={`/${lang}`}><span className="brand-mark"><Clapperboard size={19} aria-hidden="true" /></span>Cineon</Link>
         <Controls lang={lang} themeLabel={t.theme} light={light} />
       </header>
-      <main id="content">{children}</main>
+      <Navigation lang={lang} labels={t} title={lang === "id" ? "Navigasi utama" : "Main navigation"} />
+      <main id="content" tabIndex={-1}>{children}</main>
       <footer>{t.attribution}</footer>
     </body>
   </html>

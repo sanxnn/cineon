@@ -1,6 +1,6 @@
 export const messages = {
   id: {
-    home: "Beranda", movies: "Film", tv: "Serial", search: "Cari", searchHint: "Cari film atau serial",
+    home: "Beranda", featured: "Pilihan utama", movies: "Film", tv: "Serial", search: "Cari", searchHint: "Cari film atau serial",
     film: "Film", series: "Serial", all: "Semua", genres: "Semua genre", sort: "Urutkan",
     popular: "Paling populer", lessPopular: "Kurang populer", rated: "Rating tertinggi", filter: "Terapkan",
     trendingMovies: "Film lagi tren", trendingTv: "Serial lagi tren", details: "Lihat detail", watch: "Tonton",
@@ -12,7 +12,7 @@ export const messages = {
     notFound: "Halaman tidak ditemukan", attribution: "Produk ini menggunakan API TMDB dan tidak didukung atau disertifikasi oleh TMDB.",
   },
   en: {
-    home: "Home", movies: "Movies", tv: "Series", search: "Search", searchHint: "Search movies or series",
+    home: "Home", featured: "Featured titles", movies: "Movies", tv: "Series", search: "Search", searchHint: "Search movies or series",
     film: "Movie", series: "Series", all: "All", genres: "All genres", sort: "Sort",
     popular: "Most popular", lessPopular: "Least popular", rated: "Top rated", filter: "Apply",
     trendingMovies: "Trending movies", trendingTv: "Trending series", details: "View details", watch: "Watch",

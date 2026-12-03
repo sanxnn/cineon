@@ -77,7 +77,7 @@ Log server memuat nama operasi, status, durasi, dan request ID gateway bila ters
 - Bangun URL embed dari jenis media, ID TMDB, dan nomor musim serta episode yang telah divalidasi. Verifikasi episode terhadap daftar episode pada respons musim. URL embed berasal dari konfigurasi penyedia, bukan dari input URL pengguna.
 - Rendarkan iframe hanya di halaman tonton. Uji izin fullscreen, navigasi, dan aturan pembatasan iframe dengan penyedia yang aktif. Peristiwa `load` menandakan frame dimuat. Status video berhasil diputar memerlukan sinyal resmi penyedia atau verifikasi manual. Sediakan jalur coba lagi dan kembali ke detail bila penyedia tidak mengirim status kesalahan.
 - Implementasikan tema dengan CSS custom properties dan komponen bersama. Usulan awal ambient mode memakai lapisan cahaya dekoratif dari artwork yang tidak menangkap interaksi. Hormati `prefers-reduced-motion` dan sediakan toggle.
-- Prioritaskan gambar banner utama. Tunda pemuatan gambar di luar viewport dan tetapkan rasio banner, poster, serta pemutar untuk mengurangi pergeseran layout.
+- Sajikan artwork melalui rute same-origin Cineon dengan origin tetap `image.tmdb.org`, ukuran `w500` atau `w780`, dan cache browser. Rute tidak membawa kredensial gateway. Prioritaskan gambar banner utama. Tunda pemuatan gambar di luar viewport dan tetapkan rasio banner, poster, serta pemutar untuk mengurangi pergeseran layout.
 - Verifikasi ketersediaan, kompatibilitas embed dan izin penayangan untuk judul showcase. Verifikasi setiap sumber sesuai matriks pemutaran. Tema awal masih terbuka.
 
 ## 6. Verifikasi dan urutan implementasi
