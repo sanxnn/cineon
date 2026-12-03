@@ -20,7 +20,7 @@ Implementasi Guest Mode. Fondasi aplikasi baru sudah memakai JavaScript dan Next
 - Smoke test memakai data TMDB asli melalui gateway lokal. Rute episode yang tidak ada mengembalikan HTTP 404.
 - Skenario Chromium pada lebar 1440 dan 390 piksel lulus untuk pencarian, detail serial, pemilihan episode, pergantian bahasa, tema, dan ambient.
 - Token gateway absen dari sampel HTML dan aset JavaScript build.
-- Proxy workspace menolak koneksi VidSrc dengan HTTP 403. Pemutaran aktual dan fullscreen belum diverifikasi.
+- VidSrc .mov menjadi sumber awal dan .sbs menjadi pilihan manual. Endpoint embed contoh film dan episode .mov merespons HTTP 200. Proxy workspace menolak .sbs dengan 403. Uji Chromium dengan iframe simulasi mencakup pergantian sumber dan coba lagi. Pemutaran aktual serta fullscreen belum terverifikasi.
 
 - Detail OpenAPI lokal mengembalikan daftar musim terverifikasi dari TMDB, termasuk musim spesial 0. Cineon memakai daftar tersebut dan memilih musim reguler pertama secara default.
 

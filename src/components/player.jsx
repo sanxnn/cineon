@@ -12,15 +12,24 @@ function Frame({ src, title, t }) {
   </>
 }
 
-export default function Player({ src, title, poster, t }) {
+export default function Player({ sources, title, poster, t }) {
   const [ambient, setAmbient] = useState(false)
   const [attempt, setAttempt] = useState(0)
+  const [sourceId, setSourceId] = useState(sources[0]?.id)
+  const source = sources.find(({ id }) => id === sourceId) ?? sources[0]
+  if (!source) return <p role="status">{t.playerFailed}</p>
   return <>
     <div className="player">
       {ambient && poster && <div aria-hidden="true" className="ambient" style={{ backgroundImage: `url("${poster}")` }} />}
-      <Frame key={attempt} src={src} title={title} t={t} />
+      <Frame key={`${source.id}:${attempt}`} src={source.src} title={title} t={t} />
     </div>
     <div className="controls">
+      <label>
+        {t.source}{" "}
+        <select value={source.id} onChange={(event) => setSourceId(event.target.value)}>
+          {sources.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+        </select>
+      </label>
       {poster && <button aria-pressed={ambient} onClick={() => setAmbient(!ambient)}>{t.ambient}</button>}
       <button onClick={() => setAttempt(attempt + 1)}>{t.retry}</button>
     </div>

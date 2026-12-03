@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { messages } from "../../../i18n/messages"
 import { gateway } from "../../../lib/gateway"
 import { artwork, detailHref, integer, watchHref } from "../../../lib/routes"
+import { playbackSources } from "../../../lib/playback/providers.mjs"
 import Player from "../../../components/player"
 import { Retry } from "../../../components/controls"
 
@@ -150,11 +151,11 @@ async function Watch({ lang, t, kind, id, season, episode }) {
   if (kind === "tv" && !selected) notFound()
   const title = selected ? `${main.data.title} · ${selected.title}` : main.data.title
   const back = detailHref(lang, main.data) + (selected ? "?season=" + season : "")
-  const src = selected ? `https://vidsrc.sbs/embed/tv/${id}/${season}/${episode}` : `https://vidsrc.sbs/embed/movie/${id}`
+  const sources = playbackSources(id, season, episode)
   return <section className="section watch">
     <Link href={back}>← {t.back}</Link>
     <h1>{title}</h1>
-    <Player key={src} src={src} title={title} poster={artwork(main.data.backdrop_url || main.data.poster_url)} t={t} />
+    <Player key={sources[0]?.src} sources={sources} title={title} poster={artwork(main.data.backdrop_url || main.data.poster_url)} t={t} />
     {current && <ol className="episodes">{current.data.episodes.map((ep) => <li key={ep.episode_number}><Link aria-current={ep.episode_number === episode ? "page" : undefined} href={watchHref(lang, id, season, ep.episode_number)}>{ep.episode_number}. {ep.title}</Link></li>)}</ol>}
   </section>
 }
