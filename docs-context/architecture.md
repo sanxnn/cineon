@@ -21,6 +21,6 @@
 2. Identitas katalog memakai pasangan `media_type` dan `id`. Gunakan `has_next` untuk menentukan halaman berikutnya, termasuk saat hasil gabungan di halaman berjalan kosong.
 3. URL pemutar dibentuk dari penyedia yang dikonfigurasi dan ID tervalidasi. Validasi nomor episode terhadap respons musim. Musim 0 valid.
 4. Gunakan cache gateway pada tahap awal sesuai TRD. Log operasi, status, waktu, dan request ID bila tersedia, dengan redaksi kredensial.
-5. Detail serial pada gateway yang sudah diperbarui memuat daftar `seasons`. Ketersediaannya telah diverifikasi di workspace. Deployment perlu memakai versi kontrak yang sama untuk mengaktifkan pemilih daftar musim. Bahasa metadata mengikuti data yang tersedia dari gateway.
+5. Gateway produksi melayani lookup musim per nomor. Cineon menampilkan input nomor musim hingga detail serial menyediakan daftar `seasons`. Bahasa metadata mengikuti data yang tersedia dari gateway.
 
 [TRD dan pemetaan endpoint](../TRD.md)

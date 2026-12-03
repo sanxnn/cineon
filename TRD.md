@@ -44,7 +44,7 @@ Gunakan pasangan `media_type` dan `id` sebagai identitas kartu dan penentu tauta
 
 ### Prasyarat daftar musim
 
-OpenAPI cabang `cineon-season-catalog` menambahkan `seasons` pada detail serial. Setiap entri berisi `season_number` dan `title`. Cineon memilih musim reguler pertama secara default dan tetap menampilkan musim spesial bernomor 0. Lookup episode memakai endpoint musim. Gateway versi sebelumnya masih dapat digunakan dengan input nomor musim. Kontrak baru telah diuji di workspace dan masih perlu diterapkan pada deployment showcase.
+Pada audit gateway produksi, detail serial mengembalikan ringkasan dan `genre_ids`. Respons belum memuat `seasons`. Cineon memakai input nomor musim dan membuka musim 1 secara default. Endpoint musim menerima nomor 0 untuk spesial. Jika gateway menambahkan `seasons` dengan `season_number` dan `title`, Cineon memakai pemilih daftar dan memilih musim reguler pertama secara default. [Skema produksi](https://api.sanxnn.my.id/openapi.json)
 
 ### Bahasa dan metadata
 
@@ -54,7 +54,7 @@ Kamus UI menggunakan kode `id` dan `en`. Gateway saat ini tidak mendokumentasika
 
 | Variabel server Cineon | Penggunaan |
 |---|---|
-| `SANXNN_API_BASE_URL` | Origin gateway, misalnya `http://127.0.0.1:8010` untuk workspace ini atau URL HTTPS deployment. Modul klien menambahkan prefiks `/v1`. |
+| `SANXNN_API_BASE_URL` | Origin gateway, misalnya `https://api.sanxnn.my.id` untuk produksi. Modul klien menambahkan prefiks `/v1`. |
 | `SANXNN_API_TOKEN` | Bearer token milik aplikasi Cineon. |
 
 Validasi kedua nilai saat server memulai atau pertama mengakses klien gateway. Sertakan template env tanpa nilai rahasia. Modul gateway menggunakan origin konfigurasi dan daftar rute tetap, memvalidasi ID dan parameter, memasang batas waktu, serta mengirim Authorization hanya ke origin gateway. Jauhkan token dari `NEXT_PUBLIC_*`, HTML, dan log. Batasi host gambar dan frame ke penyedia yang dipakai. Gunakan deployment HTTPS dan ikutkan atribusi TMDB sesuai ketentuan yang berlaku.
@@ -87,4 +87,4 @@ Log server memuat nama operasi, status, durasi, dan request ID gateway bila ters
 3. **Detail dan tonton.** Pastikan daftar musim tersedia di gateway. Uji detail dengan kredit atau trailer gagal, pemilihan musim 0, validasi episode, serta akses rute tonton langsung. Verifikasi secara manual satu film dan satu episode benar-benar diputar tanpa akun.
 4. **Showcase.** Jalankan alur dari beranda ke film dan dari pencarian ke episode pada desktop dan viewport ponsel. Uji navigasi keyboard, bahasa Indonesia dan Inggris, dark mode, ambient mode, preferensi gerakan, dan pesan ketika penyedia gagal. Pastikan kredensial absen dari bundle dan respons browser. Ulangi smoke test terhadap gateway HTTPS dari deployment Cineon.
 
-Dokumen ini menetapkan rancangan teknis. Deployment kontrak daftar musim dan verifikasi pemutaran aktual masih perlu dituntaskan.
+Dokumen ini menetapkan rancangan teknis. Pemilih daftar musim menunggu field `seasons` di produksi. Verifikasi pemutaran aktual masih perlu dituntaskan.

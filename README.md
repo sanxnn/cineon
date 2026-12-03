@@ -4,7 +4,7 @@ Cineon adalah website streaming film dan serial yang dikembangkan sebagai proyek
 
 ## Status proyek
 
-**Rebuild Guest Mode sedang berjalan.** Aplikasi baru menggunakan JavaScript dan Next.js App Router serta mengambil metadata OpenAPI Sanxnn di sisi server. Daftar musim lengkap sudah teruji dengan gateway lokal. Deployment gateway dan verifikasi pemutaran masih terbuka.
+**Rebuild Guest Mode sedang berjalan.** Aplikasi baru menggunakan JavaScript dan Next.js App Router serta mengambil metadata OpenAPI Sanxnn di sisi server. Metadata sudah teruji melalui OpenAPI Sanxnn produksi. Pemutar masih memerlukan verifikasi pemutaran aktual.
 
 ### Target rilis pertama
 
@@ -21,7 +21,7 @@ Server Next.js mengakses OpenAPI Sanxnn menggunakan token khusus Cineon. Kredens
 
 ## Menjalankan rebuild secara lokal
 
-Gunakan Node.js 24 sesuai `.nvmrc` dan npm. Jalankan [OpenAPI Sanxnn](https://github.com/sanxnn/OpenAPI) lebih dulu.
+Gunakan Node.js 24 sesuai `.nvmrc` dan npm. Konfigurasi contoh mengarah ke gateway produksi. [OpenAPI Sanxnn](https://api.sanxnn.my.id/docs)
 
 ```bash
 npm ci

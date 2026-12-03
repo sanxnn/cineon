@@ -32,9 +32,16 @@ Implementasi Guest Mode. Fondasi aplikasi baru sudah memakai JavaScript dan Next
 - Uji simulasi iframe gagal lulus untuk petunjuk pemulihan, coba ulang, pergantian sumber, dan tautan kembali ke detail.
 - Review keyboard dan bahasa lulus pada lebar 390 dan 1440 piksel untuk skip link, pergantian bahasa, serta retensi query pencarian.
 
+## Integrasi gateway produksi
+
+- **P0 selesai**. OpenAPI produksi mengembalikan 200 untuk dokumentasi, readiness, skema, dan 13 rute metadata yang diuji dengan token Cineon.
+- **P0 selesai**. Cineon workspace memakai origin HTTPS produksi. Proses gateway OpenAPI lokal dihentikan dan port 8010 bebas. Docker Compose OpenAPI tidak memiliki container yang sedang berjalan.
+- **P0 kompatibilitas**. Detail serial produksi belum menyediakan `seasons`. Uji rute Cineon dengan musim spesial 0 berhasil melalui fallback nomor musim.
+- **P1 selesai**. README, TRD, arsitektur, dan template konfigurasi mengikuti keadaan produksi. Token berada di `.env.local` yang diabaikan Git.
+
 ## Berikutnya
 
-1. **P0** Terapkan kontrak daftar musim yang sudah terverifikasi di workspace pada deployment gateway showcase.
+1. **P0** Verifikasi pemilih daftar musim setelah OpenAPI produksi menambahkan `seasons`.
 2. **P0 · PLAY-01** Verifikasi pemutaran FrameXTV pada desktop dan ponsel dengan satu film dan satu episode yang boleh ditayangkan. Lulus bila waktu putar bertambah, fullscreen berfungsi, dan kembali ke detail tersedia.
 3. **P1 · PLAY-02** Verifikasi enam sumber alternatif. Catat hasil film dan episode per sumber, termasuk keadaan embed gagal. Pastikan coba ulang mempertahankan sumber aktif dan berpindah sumber tidak mengubah judul atau episode.
 4. **P1** Review visual terhadap Stitch, navigasi keyboard, dan kedua bahasa. Ulangi smoke test terhadap gateway HTTPS untuk showcase.
