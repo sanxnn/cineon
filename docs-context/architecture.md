@@ -4,7 +4,7 @@
 |---|---|
 | Web | Next.js App Router, React, JavaScript ES Modules, dan runtime Node.js |
 | Metadata | Klien server-only Cineon → OpenAPI Sanxnn `/v1` → TMDB |
-| Pemutaran | Embed VidSrc pada halaman tonton, melalui modul pemetaan penyedia |
+| Pemutaran | Embed dari registry penyedia dengan FrameXTV sebagai default dan pemilih sumber manual |
 | Preferensi guest | Cookie atau penyimpanan browser untuk preferensi UI. Rilis guest berjalan tanpa basis data. |
 
 ## Batas sistem

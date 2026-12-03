@@ -9,7 +9,7 @@
 Cineon dibangun sebagai aplikasi web baru menggunakan JavaScript ES Modules, React, dan Next.js App Router pada runtime Node.js. Gunakan rilis stabil yang masih didukung, pin versi runtime, dan commit lockfile saat inisialisasi. Versi dari repo lama tidak menjadi acuan pemilihan dependensi.
 
 - **Metadata** mengalir dari browser ke server Next.js, lalu ke OpenAPI Sanxnn `/v1` dan TMDB. Server Components memanggil klien gateway secara internal. Pencarian awal memakai URL dan render server sehingga tidak memerlukan endpoint proxy terpisah.
-- **Pemutaran** dimuat dari penyedia embed melalui browser setelah pengguna membuka halaman tonton. VidSrc menjadi integrasi awal, dengan pemetaan sumber di modul penyedia.
+- **Pemutaran** dimuat dari penyedia embed melalui browser setelah pengguna membuka halaman tonton. FrameXTV menjadi default, dengan enam sumber alternatif yang dipilih manual. Registry provider mendefinisikan URL dan origin CSP. [Kontrak pemutaran](docs-context/playback-providers.md)
 - **Preferensi guest** mencakup bahasa, tema, dan ambient mode. Simpan preferensi tema dan ambient di cookie atau penyimpanan browser. Guest Mode berjalan tanpa basis data. Autentikasi, watchlist, favorit, dan sinkronisasi akun masuk fase selanjutnya.
 
 ## 2. Rute dan pembagian kode
@@ -78,7 +78,7 @@ Log server memuat nama operasi, status, durasi, dan request ID gateway bila ters
 - Rendarkan iframe hanya di halaman tonton. Uji izin fullscreen, navigasi, dan aturan pembatasan iframe dengan penyedia yang aktif. Peristiwa `load` menandakan frame dimuat. Status video berhasil diputar memerlukan sinyal resmi penyedia atau verifikasi manual. Sediakan jalur coba lagi dan kembali ke detail bila penyedia tidak mengirim status kesalahan.
 - Implementasikan tema dengan CSS custom properties dan komponen bersama. Usulan awal ambient mode memakai lapisan cahaya dekoratif dari artwork yang tidak menangkap interaksi. Hormati `prefers-reduced-motion` dan sediakan toggle.
 - Prioritaskan gambar banner utama. Tunda pemuatan gambar di luar viewport dan tetapkan rasio banner, poster, serta pemutar untuk mengurangi pergeseran layout.
-- Verifikasi ketersediaan, kompatibilitas embed dan izin penayangan untuk judul showcase. Penyedia cadangan dan tema awal masih terbuka.
+- Verifikasi ketersediaan, kompatibilitas embed dan izin penayangan untuk judul showcase. Verifikasi setiap sumber sesuai matriks pemutaran. Tema awal masih terbuka.
 
 ## 6. Verifikasi dan urutan implementasi
 

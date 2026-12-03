@@ -11,7 +11,7 @@ Cineon adalah website streaming film dan serial yang dikembangkan sebagai proyek
 - Guest Mode untuk menjelajahi katalog, mencari judul, memilih episode, dan menonton tanpa akun.
 - Banner, poster, dark mode, dan ambient mode dalam antarmuka responsif.
 - Bahasa Indonesia sebagai default dengan pilihan bahasa Inggris.
-- OpenAPI Sanxnn `/v1` untuk metadata dan VidSrc sebagai penyedia awal pemutaran.
+- OpenAPI Sanxnn `/v1` untuk metadata dan FrameXTV sebagai sumber pemutaran default, dengan enam pilihan manual. [Daftar sumber](docs-context/playback-providers.md)
 
 Akun, favorit, dan watchlist lintas perangkat masuk fase berikutnya. Pemilih musim lengkap memerlukan versi gateway yang menyertakan `seasons` pada detail serial.
 

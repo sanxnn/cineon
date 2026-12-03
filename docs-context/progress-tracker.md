@@ -20,24 +20,26 @@ Implementasi Guest Mode. Fondasi aplikasi baru sudah memakai JavaScript dan Next
 - Smoke test memakai data TMDB asli melalui gateway lokal. Rute episode yang tidak ada mengembalikan HTTP 404.
 - Skenario Chromium pada lebar 1440 dan 390 piksel lulus untuk pencarian, detail serial, pemilihan episode, pergantian bahasa, tema, dan ambient.
 - Token gateway absen dari sampel HTML dan aset JavaScript build.
-- VidSrc .mov menjadi sumber awal dan .sbs menjadi pilihan manual. Endpoint embed contoh film dan episode .mov merespons HTTP 200. Proxy workspace menolak .sbs dengan 403. Uji Chromium dengan iframe simulasi mencakup pergantian sumber dan coba lagi. Pemutaran aktual serta fullscreen belum terverifikasi.
+- Registry tujuh sumber dan CSP diperbarui. FrameXTV menjadi default dan 14 endpoint contoh merespons HTTP 200. [Temuan per sumber](playback-providers.md)
+- Uji Chromium dengan iframe simulasi lulus untuk default, tujuh pilihan, CSP, dan coba ulang pada rute film serta episode.
 
 - Detail OpenAPI lokal mengembalikan daftar musim terverifikasi dari TMDB, termasuk musim spesial 0. Cineon memakai daftar tersebut dan memilih musim reguler pertama secara default.
 
 ## Berikutnya
 
 1. **P0** Terapkan kontrak daftar musim yang sudah terverifikasi di workspace pada deployment gateway showcase.
-2. **P0** Verifikasi film dan episode benar-benar diputar melalui embed pada desktop dan ponsel. Uji kegagalan sumber dan fullscreen.
-3. **P1** Review visual terhadap Stitch, navigasi keyboard, dan kedua bahasa. Ulangi smoke test terhadap gateway HTTPS untuk showcase.
+2. **P0 · PLAY-01** Verifikasi pemutaran FrameXTV pada desktop dan ponsel dengan satu film dan satu episode yang boleh ditayangkan. Lulus bila waktu putar bertambah, fullscreen berfungsi, dan kembali ke detail tersedia.
+3. **P1 · PLAY-02** Verifikasi enam sumber alternatif. Catat hasil film dan episode per sumber, termasuk keadaan embed gagal. Pastikan coba ulang mempertahankan sumber aktif dan berpindah sumber tidak mengubah judul atau episode.
+4. **P1** Review visual terhadap Stitch, navigasi keyboard, dan kedua bahasa. Ulangi smoke test terhadap gateway HTTPS untuk showcase.
 
 ## Keputusan terbuka
 
 - Review palet Stitch dan tipografi akhir.
-- Implementasi ambient mode dan kebutuhan penyedia video cadangan.
+- Implementasi ambient mode dan kompatibilitas tiap sumber pemutaran.
 - Ketersediaan embed dan izin penayangan judul demo, serta hasil verifikasi playback di browser.
 
 ## Keputusan yang tercatat
 
-Rilis pertama memakai Guest Mode, metadata server-to-server melalui OpenAPI Sanxnn, Indonesia sebagai bahasa default, serta VidSrc sebagai penyedia awal. Prefiks bahasa dan ambient berbasis artwork adalah usulan TRD. Pengujian gateway sebelumnya dilakukan di workspace dengan Redis dinonaktifkan. Deployment publik belum diverifikasi.
+Rilis pertama memakai Guest Mode, metadata server-to-server melalui OpenAPI Sanxnn, Indonesia sebagai bahasa default, serta FrameXTV sebagai sumber default. Prefiks bahasa dan ambient berbasis artwork adalah usulan TRD. Pengujian gateway sebelumnya dilakukan di workspace dengan Redis dinonaktifkan. Deployment publik belum diverifikasi.
 
 [PRD](../PRD.md) · [TRD](../TRD.md)

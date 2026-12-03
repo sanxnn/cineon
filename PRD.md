@@ -19,7 +19,7 @@ Cineon dirancang untuk web responsif. Bahasa Indonesia menjadi default dan pengg
 | Beranda | Banner pilihan dan deretan poster film serta serial. | Banner dan poster membuka judul yang benar. Navigasi tetap terbaca di atas gambar terang maupun gelap. Judul dapat dikenali dan dibuka saat aset gambar kosong. |
 | Katalog dan pencarian | Pengunjung dapat menjelajahi koleksi atau mencari judul. | Film dan serial dapat dibedakan dan membuka detail yang tepat. Hasil kosong dibedakan dari gangguan layanan. Jika tersedia, filter tetap aktif saat pengguna berpindah halaman katalog. |
 | Detail film dan serial | Detail menyediakan informasi untuk memilih tontonan, tombol Tonton, serta pilihan musim dan episode untuk serial. | Tombol Tonton membuka film atau episode yang dipilih. Pengunjung dapat berpindah episode dan kembali ke detail judul. |
-| Streaming guest | Film dan episode diputar langsung di Cineon tanpa akun. VidSrc menjadi penyedia awal. | Satu film dan satu episode dapat diputar tanpa login saat demo. Jika sumber tidak tersedia, tampilkan pesan dan tindakan untuk mencoba lagi atau kembali ke detail. |
+| Streaming guest | Film dan episode diputar langsung di Cineon tanpa akun. FrameXTV menjadi sumber default dan pengguna dapat memilih sumber lain. | Satu film dan satu episode dapat diputar tanpa login saat demo. Jika sumber tidak tersedia, tampilkan pesan dan tindakan untuk mencoba lagi atau kembali ke detail. |
 | Tema, bahasa, dan ambient mode | Sediakan dark mode, ambient mode, dan pilihan Indonesia–Inggris. | Bahasa dapat diubah dari halaman yang sama. Dark mode menjaga kontras. Ambient mode dapat dinonaktifkan dan kontrol pemutar tetap dapat digunakan. |
 
 ### Fase akun
@@ -37,7 +37,7 @@ Watchlist dan favorit membutuhkan akun dan tersinkron saat pengguna berpindah pe
 
 **Metadata.** Browser mengakses server Next.js. Server Cineon memakai token gateway untuk mengakses OpenAPI Sanxnn, dan gateway menyimpan kredensial TMDB. Beranda, katalog, pencarian, detail, dan daftar episode memakai kontrak gateway yang sama. Seluruh 13 rute metadata sudah diuji dengan data TMDB asli di workspace. Integrasi dari aplikasi Cineon baru dan akses dari deployment publik menjadi bagian verifikasi rilis.
 
-**Pemutaran.** Integrasi pemutar terpisah dari metadata. Identitas film dan episode dipetakan ke sumber yang sesuai melalui penyedia awal VidSrc. Ketersediaan judul serta izin penggunaan dan penayangan perlu diverifikasi untuk kebutuhan showcase. Penyedia cadangan masih terbuka.
+**Pemutaran.** Integrasi pemutar terpisah dari metadata. Identitas film dan episode dipetakan ke sumber yang sesuai melalui pilihan sumber pemutaran. FrameXTV menjadi default. Ketersediaan judul serta izin penggunaan dan penayangan perlu diverifikasi untuk kebutuhan showcase. Kompatibilitas dan ketersediaan sumber alternatif perlu diverifikasi. [Daftar sumber](docs-context/playback-providers.md)
 
 ## 5. Definisi rilis berhasil
 
@@ -50,4 +50,4 @@ Watchlist dan favorit membutuhkan akun dan tersinkron saat pengguna berpindah pe
 - Palet dan font final.
 - Tema awal ketika pengguna belum menyimpan preferensi.
 - Implementasi akhir ambient mode.
-- Kebutuhan dan pemilihan penyedia video cadangan.
+- Ketersediaan pemutaran dan kompatibilitas embed tiap sumber.
