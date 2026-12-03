@@ -1,0 +1,554 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cineon — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E0482A',
+        'primary-hover': '#C83B20',
+        'primary-content': '#F3F4F6',
+        'secondary': '#EAB308',
+        'background': '#121417',
+        'surface': '#181B20',
+        'surface-elevated': '#20242C',
+        'text-primary': '#F3F4F6',
+        'text-secondary': '#9CA3AF',
+        'border': '#262A32',
+        'border-subtle': '#1E2229',
+        'success': '#10B981',
+        'warning': '#EAB308',
+        'error': '#EF4444',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '700' }],
+        'h1': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '700' }],
+        'h1-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'h2': ['18px', { lineHeight: '24px', letterSpacing: '-0.18px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '600' }],
+        'caption-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.12px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    dialog::backdrop {
+      background-color: rgba(18, 20, 23, 0.82);
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased selection:bg-primary selection:text-primary-content">
+  <div class="min-h-[1024px] flex flex-col md:flex-row bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navigation Rail (64px wide on md+, collapsible drawer on mobile) -->
+    <aside id="nav-rail" aria-label="Primary navigation" class="hidden md:flex md:flex-col md:justify-between md:w-3xl shrink-0 min-h-[1024px] bg-surface border-r border-border py-md items-center z-30 transition-colors duration-state-change ease-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-lg w-full">
+        <!-- Collapse / Expand Rail Button -->
+        <button id="rail-collapse-btn" type="button" aria-label="Toggle navigation rail" class="w-[40px] h-[40px] rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-elevated inline-flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+        </button>
+
+        <!-- Rail Nav Links -->
+        <nav class="flex flex-col items-center gap-sm w-full" aria-label="Main sections">
+          <!-- Home (Active with coral-orange indicator bar) -->
+          <a href="#home" aria-label="Home" aria-current="page" class="relative w-full h-[44px] flex items-center justify-center text-primary hover:bg-surface-elevated/60 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="absolute left-0 top-xs bottom-xs w-1 rounded-r-full bg-primary" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          </a>
+
+          <!-- Watchlist -->
+          <a href="#watchlist" aria-label="Watchlist" class="w-[44px] h-[44px] rounded-md flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-elevated transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite</span>
+          </a>
+
+          <!-- History -->
+          <a href="#history" aria-label="History" class="w-[44px] h-[44px] rounded-md flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-elevated transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          </a>
+
+          <!-- Settings -->
+          <a href="#settings" aria-label="Settings" class="w-[44px] h-[44px] rounded-md flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-elevated transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Exit / Logout Icon near bottom -->
+      <div class="flex flex-col items-center gap-sm">
+        <button type="button" aria-label="Exit guest session" class="w-[44px] h-[44px] rounded-md flex items-center justify-center text-text-secondary hover:text-error hover:bg-surface-elevated transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-background/90 backdrop-blur-md border-b border-border px-md md:px-lg py-sm flex items-center justify-between gap-sm md:gap-md">
+        <!-- Left: Mobile Menu + Cineon Brand -->
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="md:hidden w-[44px] h-[44px] rounded-md bg-surface border border-border text-text-primary inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+
+          <a href="#home" class="inline-flex items-center gap-sm min-h-[44px] rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-[32px] h-[32px] rounded-md bg-primary-hover text-primary-content inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">movie</span>
+            </span>
+            <span data-design-text-token="h3" class="font-h3 text-h3 text-text-primary">Cineon</span>
+            <span id="guest-badge" data-design-text-token="label-sm" class="hidden sm:inline-flex font-label text-label-sm text-text-secondary bg-surface border border-border rounded-full px-sm py-0">Guest Mode</span>
+          </a>
+        </div>
+
+        <!-- Right: Search, Notification, Language Toggle (ID/EN), User Profile Avatar -->
+        <div class="flex items-center gap-sm shrink-0">
+          <button type="button" aria-label="Search titles" class="w-[44px] h-[44px] md:w-[40px] md:h-[40px] rounded-md bg-surface hover:bg-surface-elevated border border-border text-text-secondary hover:text-text-primary inline-flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+
+          <button type="button" aria-label="Notifications" class="hidden sm:inline-flex relative w-[44px] h-[44px] md:w-[40px] md:h-[40px] rounded-md bg-surface hover:bg-surface-elevated border border-border text-text-secondary hover:text-text-primary items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-sm right-sm w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+
+          <!-- Language Toggle (ID / EN) -->
+          <div role="group" aria-label="Language selector" class="inline-flex items-center bg-surface border border-border rounded-md p-xs gap-xs">
+            <button id="lang-id-btn" type="button" data-lang="id" aria-pressed="false" class="px-sm min-h-[36px] rounded-sm font-label text-label-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">ID</span>
+            </button>
+            <button id="lang-en-btn" type="button" data-lang="en" aria-pressed="true" class="px-sm min-h-[36px] rounded-sm font-label text-label-sm bg-surface-elevated text-text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">EN</span>
+            </button>
+          </div>
+
+          <!-- User Profile Avatar (Guest Mode) -->
+          <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Guest profile" title="Guest Mode" class="w-[44px] h-[44px] md:w-[36px] md:h-[36px] rounded-full overflow-hidden border border-border bg-surface-elevated hover:border-primary text-text-primary inline-flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">G</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 flex flex-col gap-lg pb-2xl">
+
+        <!-- Featured Hero Showcase -->
+        <section aria-label="Featured spotlight" class="relative w-full min-h-[340px] sm:min-h-[380px] lg:min-h-[420px] overflow-hidden border-b border-border flex items-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSfGYrnQkxCMarEyMLXCqFesN-UVWyhePjoTMggX6VCOclzgYOYFqcH8eoLbxPJYA72Iuig8NVXYpeg_Q_jpK0eApgXVqCzq4hqeNPQTuAamkK-2suIW5Z1o062TH1R-bQ82K8-n3Sz5EXbwYef2V_3WD26oStIzbTbIVHHwA3yXxjUlI1z93ZhSg6NQsaQxrj9PtVJDRWC8yNM8PNc50w6AlEOyaHIRZzsA5NF18H775S" alt="Cinematic backdrop from Dune: Part Two" class="absolute inset-0 w-full h-full object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-t from-background via-background/65 to-background/20" aria-hidden="true"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-background/85 via-background/35 to-transparent" aria-hidden="true"></div>
+
+          <div class="relative z-10 w-full px-md md:px-lg py-lg flex flex-col md:flex-row md:items-end justify-between gap-lg">
+            <div class="flex flex-col gap-md max-w-xl">
+              <div class="inline-flex items-center gap-sm self-start bg-surface/85 backdrop-blur-md border border-border rounded-full px-md py-xs">
+                <span class="material-symbols-outlined text-[16px] text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary tabular-nums">92.4% VOTES</span>
+                <span class="text-border" aria-hidden="true">·</span>
+                <span id="hero-spotlight-tag" data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Featured Tonight</span>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="h1" class="font-h1 text-h1-mobile md:text-h1 text-text-primary text-balance">Dune: Part Two</h1>
+                <p id="hero-meta" data-design-text-token="body-md" class="font-body text-body-md text-text-secondary tabular-nums">
+                  2024 · 2H 46M · Sci-Fi, Adventure, Drama
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-sm">
+                <!-- COMPONENT: button-primary -->
+                <button id="hero-watch-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-sm px-xl py-sm min-h-[44px] rounded-full bg-primary-hover hover:bg-primary text-primary-content font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                  <span id="hero-watch-label" data-design-text-token="label-lg" class="font-label text-label-lg">Watch</span>
+                </button>
+
+                <div class="flex items-center gap-sm">
+                  <a href="../movie-detail/MovieDetail.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-xs px-lg py-sm min-h-[44px] rounded-full bg-surface/75 hover:bg-surface-elevated backdrop-blur-md border border-border text-text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+                    <span id="hero-detail-label" data-design-text-token="label-lg" class="font-label text-label-lg">Details</span>
+                  </a>
+
+                  <button id="hero-watchlist-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Add to Watchlist" aria-pressed="false" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-md bg-surface hover:bg-surface-elevated border border-border text-text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span id="hero-watchlist-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide Indicator Dots -->
+            <div class="flex items-center gap-xs self-start md:self-end bg-surface/70 backdrop-blur-md border border-border rounded-full px-sm py-xs" aria-label="Featured slides">
+              <button type="button" aria-label="Slide 1" aria-current="true" class="w-4 h-2 rounded-full bg-primary transition-colors duration-state-change"></button>
+              <button type="button" aria-label="Slide 2" class="w-2 h-2 rounded-full bg-text-secondary/50 hover:bg-text-primary transition-colors duration-state-change"></button>
+              <button type="button" aria-label="Slide 3" class="w-2 h-2 rounded-full bg-text-secondary/50 hover:bg-text-primary transition-colors duration-state-change"></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Category Filter Chips -->
+        <section aria-label="Genre filters" class="px-md md:px-lg">
+          <div class="flex items-center gap-sm overflow-x-auto pb-xs">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-chip px-md min-h-[40px] rounded-full bg-primary-hover text-primary-content font-label text-label-sm whitespace-nowrap transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm" data-i18n="filterAll">All</span>
+            </button>
+            <button type="button" data-filter="action" aria-pressed="false" class="filter-chip px-md min-h-[40px] rounded-full bg-surface hover:bg-surface-elevated border border-border text-text-secondary hover:text-text-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm" data-i18n="filterAction">Action</span>
+            </button>
+            <button type="button" data-filter="scifi" aria-pressed="false" class="filter-chip px-md min-h-[40px] rounded-full bg-surface hover:bg-surface-elevated border border-border text-text-secondary hover:text-text-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Sci-Fi</span>
+            </button>
+            <button type="button" data-filter="drama" aria-pressed="false" class="filter-chip px-md min-h-[40px] rounded-full bg-surface hover:bg-surface-elevated border border-border text-text-secondary hover:text-text-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Drama</span>
+            </button>
+            <button type="button" data-filter="animation" aria-pressed="false" class="filter-chip px-md min-h-[40px] rounded-full bg-surface hover:bg-surface-elevated border border-border text-text-secondary hover:text-text-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm" data-i18n="filterAnimation">Animation</span>
+            </button>
+            <button type="button" data-filter="series" aria-pressed="false" class="filter-chip px-md min-h-[40px] rounded-full bg-surface hover:bg-surface-elevated border border-border text-text-secondary hover:text-text-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm" data-i18n="filterSeries">Series</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Trending Now Grid -->
+        <section aria-labelledby="trending-heading" class="px-md md:px-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <h2 id="trending-heading" data-design-text-token="h2" class="font-h2 text-h2 text-text-primary">Trending Now</h2>
+            <a href="../movie-detail/MovieDetail.html" class="inline-flex items-center gap-xs font-label text-label-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change">
+              <span id="see-all-label" data-design-text-token="label-sm" class="font-label text-label-sm">View detail</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+
+          <div id="trending-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+            <!-- Card 1: Black Panther: Wakanda Forever -->
+            <a href="../movie-detail/MovieDetail.html" data-category="action scifi" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="movie-card group flex flex-col rounded-lg bg-surface hover:bg-surface-elevated border border-border overflow-hidden transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="relative aspect-[3/4] w-full bg-surface-elevated overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-zKHFwtdQX9hjik1VyatXFdhb62-cKtL2fGngWMWGNkXxKD_i55FzKm0x8NcIFsaZf_JhGfqCpzSWZiVaEpC283f50GCLkoyvFAOvB3TDoYBKisN5yUx7C0If2zRlNM7dJQw98pP2DnRYsoU-5z3XFSJ4PONgiFJkXc6JifpS5B_7PEsIKbAq7cZlnw8IpXd76MHBrB0dTKQ4wrx3_ztPZGB3bFHT0-v9XR3350FTtVlFragZO3CyCg" alt="Black Panther: Wakanda Forever poster" class="w-full h-full object-cover">
+                <span class="absolute top-sm right-sm px-sm py-0 rounded-full bg-background/85 backdrop-blur-md border border-border font-label text-label-sm text-warning tabular-nums">★ 4.6</span>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <h3 data-design-text-token="h3" class="font-h3 text-h3 text-text-primary truncate">Black Panther: Wakanda Forever</h3>
+                <p data-design-text-token="caption-sm" class="font-caption text-caption-sm text-text-secondary tabular-nums">2022 · 2h 04m · Action</p>
+              </div>
+            </a>
+
+            <!-- Card 2: Oppenheimer -->
+            <a href="#watch-oppenheimer" data-category="drama" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="movie-card group flex flex-col rounded-lg bg-surface hover:bg-surface-elevated border border-border overflow-hidden transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="relative aspect-[3/4] w-full bg-surface-elevated overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBttPwEy6Zd1AcfpjJ8_0xxX61xo4AIGKlDrJfGEe1fpFhHEOBd67TYgUKElaXbgwDzt3XpqmMxBuGjM3lPEO0tGA77h9FnWSPBvUIcA6pOFLq39E0BKMON5RcR74z1-zl8rAN45ol1D6awQykhdFqqSLJlRt37uB2JqkBGbgKD6J36B-_WyXybUlbqbg9WEdxWAOHPlRU7-UjJH5BEASoioo_WvoRx6-6z_ZNEiVkYt93P-eGpa9VFhvhfhRs" alt="Oppenheimer poster" class="w-full h-full object-cover">
+                <span class="absolute top-sm right-sm px-sm py-0 rounded-full bg-background/85 backdrop-blur-md border border-border font-label text-label-sm text-warning tabular-nums">★ 4.8</span>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <h3 data-design-text-token="h3" class="font-h3 text-h3 text-text-primary truncate">Oppenheimer</h3>
+                <p data-design-text-token="caption-sm" class="font-caption text-caption-sm text-text-secondary tabular-nums">2023 · 3h 00m · Drama</p>
+              </div>
+            </a>
+
+            <!-- Card 3: Spider-Man: Across the Spider-Verse -->
+            <a href="#watch-spiderverse" data-category="animation action" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="movie-card group flex flex-col rounded-lg bg-surface hover:bg-surface-elevated border border-border overflow-hidden transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="relative aspect-[3/4] w-full bg-surface-elevated overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBqSdYJiYy5f9IviF-2MxxZUgFrkb4H7U2hXxsTASX089mhD2rFVAowJhY2E9dNlwSyvwyon_dkWFfGgxHrFPJAsjSF0c6VHz3w0aMqqOsEzou905vlAm5s4V1iBhqEWDdgpsEFcz_Z6f8qXOVqLP49r5gYp7UsAp2gWmOiPmbPdolRtPnaT3eh56QBchAWU-qmggeUnFr1GjuhS2lKbQkkArzYz5gIhhW4U2CxVZoMUollmmE1kg6GMuAfC0" alt="Spider-Man: Across the Spider-Verse poster" class="w-full h-full object-cover">
+                <span class="absolute top-sm right-sm px-sm py-0 rounded-full bg-background/85 backdrop-blur-md border border-border font-label text-label-sm text-warning tabular-nums">★ 4.9</span>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <h3 data-design-text-token="h3" class="font-h3 text-h3 text-text-primary truncate">Across the Spider-Verse</h3>
+                <p data-design-text-token="caption-sm" class="font-caption text-caption-sm text-text-secondary tabular-nums">2023 · 2h 20m · Animation</p>
+              </div>
+            </a>
+
+            <!-- Card 4: Dune: Part Two -->
+            <a href="#watch-dune" data-category="scifi drama" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="movie-card group flex flex-col rounded-lg bg-surface hover:bg-surface-elevated border border-border overflow-hidden transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="relative aspect-[3/4] w-full bg-surface-elevated overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqBWoeQhqjLsTNgp4o-wgPPkn7YrLXtcc-1vQ_1RMx9lW5_w_yPi5bYvyoTGSLPLarpsdBiZftZka_kmGTA6wRW9piz50L1WE4OXHUSYnKbIvQAtzwHOU5um9hJW6SOb5HTEOUxzp1JpyjwDall-s9wnRXdaXyDf2BX8_ZP3CCKRovyBLgdP_uP5sfouKxS_T51l6x4ihEhdJGcD_AOgFrzDAo16A7Ph-GLfUm8mDypDTcQakK" alt="Dune: Part Two poster" class="w-full h-full object-cover">
+                <span class="absolute top-sm right-sm px-sm py-0 rounded-full bg-background/85 backdrop-blur-md border border-border font-label text-label-sm text-warning tabular-nums">★ 4.8</span>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <h3 data-design-text-token="h3" class="font-h3 text-h3 text-text-primary truncate">Dune: Part Two</h3>
+                <p data-design-text-token="caption-sm" class="font-caption text-caption-sm text-text-secondary tabular-nums">2024 · 2h 46m · Sci-Fi</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Popular Series & Quick Picks -->
+        <section aria-labelledby="series-heading" class="px-md md:px-lg flex flex-col gap-md">
+          <h2 id="series-heading" data-design-text-token="h2" class="font-h2 text-h2 text-text-primary">Popular Series &amp; Picks</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+            <!-- Pick 1: The Bear -->
+            <a href="#watch-the-bear" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex items-center gap-md p-sm rounded-lg bg-surface hover:bg-surface-elevated border border-border transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="w-[56px] h-[76px] rounded-md bg-surface-elevated shrink-0 overflow-hidden border border-border-subtle">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4AZ8pGbSvgqtRncQa5Bqemk9RuoNHaQyL-O_ZpYWgNBVxe7rYZdRs-wDxi8ZdjIugxFxHOD29lfT34zwbMNkSPG1rWXiRYprYLLXs5VdHV1WNuGpam4-ORSg65H0Xgt2mKPm75ZObbU4sd0Yl27iCwuzO1spa8usuTPDOUcw301VbjHvjpbif-kDunpc1O0XPiilp_f2MhJ78OiQvFV3flgDCcHP6tXEJuivB_xRoTKGJvWIZ_X67mjU" alt="The Bear poster" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-xs">
+                <h3 data-design-text-token="h3" class="font-h3 text-h3 text-text-primary truncate">The Bear</h3>
+                <p data-design-text-token="caption-sm" class="font-caption text-caption-sm text-text-secondary tabular-nums">2024 · S3 · 10 Ep</p>
+                <div class="flex items-center gap-sm tabular-nums">
+                  <span data-design-text-token="caption-sm" class="font-caption text-caption-sm text-warning">★ 4.7</span>
+                  <span data-design-text-token="caption-sm" class="font-caption text-caption-sm text-text-secondary">2.4k</span>
+                </div>
+              </div>
+              <span class="w-[36px] h-[36px] rounded-full bg-surface-elevated group-hover:bg-primary text-text-primary group-hover:text-primary-content inline-flex items-center justify-center transition-colors duration-state-change shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </span>
+            </a>
+
+            <!-- Pick 2: The Avengers -->
+            <a href="../movie-detail/MovieDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex items-center gap-md p-sm rounded-lg bg-surface hover:bg-surface-elevated border border-border transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="w-[56px] h-[76px] rounded-md bg-surface-elevated shrink-0 overflow-hidden border border-border-subtle">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2nVnoUxBIrLFVmDVVoihYZB1SiQCCR1oxqYX29BqQ4nR_aURm0zbKyD2BwYh1ut-YtyHbrRJcujwXnDunusSbSOp-OAB1w4XdnZ1hUfczxuLQJDPo7Cqcy-yMhUN116OCEFM6ARwSLwB-mw_Ur27k-GXzHZ3BrD92LAE3Pb3_W_dzCg9rlgi58-245_AoA34VJqAkMeRXaRoN48lFr94O-W_CGRYURZDcYl3Ev9IPpqfIh2vQ3ZCNkPw" alt="The Avengers poster" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-xs">
+                <h3 data-design-text-token="h3" class="font-h3 text-h3 text-text-primary truncate">The Avengers</h3>
+                <p data-design-text-token="caption-sm" class="font-caption text-caption-sm text-text-secondary tabular-nums">2012 · 2h 23m</p>
+                <div class="flex items-center gap-sm tabular-nums">
+                  <span data-design-text-token="caption-sm" class="font-caption text-caption-sm text-warning">★ 4.5</span>
+                  <span data-design-text-token="caption-sm" class="font-caption text-caption-sm text-text-secondary">1.2k</span>
+                </div>
+              </div>
+              <span class="w-[36px] h-[36px] rounded-full bg-surface-elevated group-hover:bg-primary text-text-primary group-hover:text-primary-content inline-flex items-center justify-center transition-colors duration-state-change shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </span>
+            </a>
+
+            <!-- Pick 3: Avengers: Infinity War -->
+            <a href="../movie-detail/MovieDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex items-center gap-md p-sm rounded-lg bg-surface hover:bg-surface-elevated border border-border transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="w-[56px] h-[76px] rounded-md bg-surface-elevated shrink-0 overflow-hidden border border-border-subtle">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrb6jZkbRCv-BBMrp_fUarTAAZL0WSSCwU-xH5gmzGpqYh-qfepuKOldRzS5SqMtWNK763x3MZD5M3_bVIx3deEjdapxq-2eRroXso3dAAYlmzf8kQgiXbyVyDazcdpRyHs6iiwkxyn0Zl6PL90sn69KvPG8mzzqlGlbHUXHXsUO4Yem17_0MUP02WH6sBjTVw_onoQUrSHAkRHAwQk5FLPzAbEi5Ti9fW_bPvqMo5Q-UZE8F6Ya_nRJzG6-cj" alt="Avengers: Infinity War poster" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-xs">
+                <h3 data-design-text-token="h3" class="font-h3 text-h3 text-text-primary truncate">Avengers: Infinity War</h3>
+                <p data-design-text-token="caption-sm" class="font-caption text-caption-sm text-text-secondary tabular-nums">2018 · 2h 29m</p>
+                <div class="flex items-center gap-sm tabular-nums">
+                  <span data-design-text-token="caption-sm" class="font-caption text-caption-sm text-warning">★ 4.5</span>
+                  <span data-design-text-token="caption-sm" class="font-caption text-caption-sm text-text-secondary">1.8k</span>
+                </div>
+              </div>
+              <span class="w-[36px] h-[36px] rounded-full bg-surface-elevated group-hover:bg-primary text-text-primary group-hover:text-primary-content inline-flex items-center justify-center transition-colors duration-state-change shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </span>
+            </a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Guest Stream Preview Modal -->
+  <dialog id="player-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="player-modal-title" class="bg-surface border border-border rounded-lg p-lg text-text-primary max-w-2xl w-[92vw] m-auto">
+    <header class="flex items-start justify-between gap-md mb-md">
+      <div>
+        <h2 id="player-modal-title" data-design-text-token="h2" class="font-h2 text-h2 text-text-primary">Now Playing — Guest Stream</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Dune: Part Two (2024 · 2H 46M)</p>
+      </div>
+      <button id="close-modal-btn" type="button" aria-label="Close player" class="w-[40px] h-[40px] rounded-md bg-surface-elevated hover:bg-border text-text-primary inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="relative rounded-lg overflow-hidden border border-border bg-background aspect-video mb-md">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSfGYrnQkxCMarEyMLXCqFesN-UVWyhePjoTMggX6VCOclzgYOYFqcH8eoLbxPJYA72Iuig8NVXYpeg_Q_jpK0eApgXVqCzq4hqeNPQTuAamkK-2suIW5Z1o062TH1R-bQ82K8-n3Sz5EXbwYef2V_3WD26oStIzbTbIVHHwA3yXxjUlI1z93ZhSg6NQsaQxrj9PtVJDRWC8yNM8PNc50w6AlEOyaHIRZzsA5NF18H775S" alt="Dune: Part Two stream preview" class="w-full h-full object-cover opacity-80">
+    </div>
+    <footer class="flex items-center justify-end gap-sm">
+      <button id="modal-done-btn" type="button" class="px-lg py-sm min-h-[40px] rounded-full bg-primary-hover hover:bg-primary text-primary-content font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span id="modal-done-label" data-design-text-token="label-lg" class="font-label text-label-lg">Back to Home</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      const i18n = {
+        en: {
+          guestMode: "Guest Mode",
+          featured: "Featured Tonight",
+          watch: "Watch",
+          details: "Details",
+          trending: "Trending Now",
+          seeAll: "View detail",
+          seriesHeading: "Popular Series & Picks",
+          filterAll: "All",
+          filterAction: "Action",
+          filterAnimation: "Animation",
+          filterSeries: "Series",
+          nowPlaying: "Now Playing — Guest Stream",
+          backHome: "Back to Home"
+        },
+        id: {
+          guestMode: "Mode Tamu",
+          featured: "Pilihan Malam Ini",
+          watch: "Tonton",
+          details: "Detail",
+          trending: "Sedang Tren",
+          seeAll: "Lihat detail",
+          seriesHeading: "Serial & Pilihan Populer",
+          filterAll: "Semua",
+          filterAction: "Aksi",
+          filterAnimation: "Animasi",
+          filterSeries: "Serial",
+          nowPlaying: "Sedang Diputar — Mode Tamu",
+          backHome: "Kembali ke Beranda"
+        }
+      };
+
+      const langEnBtn = document.getElementById("lang-en-btn");
+      const langIdBtn = document.getElementById("lang-id-btn");
+      const guestBadge = document.getElementById("guest-badge");
+      const heroSpotlightTag = document.getElementById("hero-spotlight-tag");
+      const heroWatchLabel = document.getElementById("hero-watch-label");
+      const heroDetailLabel = document.getElementById("hero-detail-label");
+      const trendingHeading = document.getElementById("trending-heading");
+      const seeAllLabel = document.getElementById("see-all-label");
+      const seriesHeading = document.getElementById("series-heading");
+      const playerModal = document.getElementById("player-modal");
+      const playerModalTitle = document.getElementById("player-modal-title");
+      const modalDoneLabel = document.getElementById("modal-done-label");
+      const heroWatchBtn = document.getElementById("hero-watch-btn");
+      const closeModalBtn = document.getElementById("close-modal-btn");
+      const modalDoneBtn = document.getElementById("modal-done-btn");
+      const navRail = document.getElementById("nav-rail");
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+
+      function applyLanguage(lang) {
+        const t = i18n[lang];
+        guestBadge.textContent = t.guestMode;
+        heroSpotlightTag.textContent = t.featured;
+        heroWatchLabel.textContent = t.watch;
+        heroDetailLabel.textContent = t.details;
+        trendingHeading.textContent = t.trending;
+        seeAllLabel.textContent = t.seeAll;
+        seriesHeading.textContent = t.seriesHeading;
+        playerModalTitle.textContent = t.nowPlaying;
+        modalDoneLabel.textContent = t.backHome;
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (t[key]) el.textContent = t[key];
+        });
+
+        if (lang === "id") {
+          langIdBtn.classList.add("bg-surface-elevated", "text-text-primary");
+          langIdBtn.classList.remove("text-text-secondary");
+          langIdBtn.setAttribute("aria-pressed", "true");
+          langEnBtn.classList.remove("bg-surface-elevated", "text-text-primary");
+          langEnBtn.classList.add("text-text-secondary");
+          langEnBtn.setAttribute("aria-pressed", "false");
+        } else {
+          langEnBtn.classList.add("bg-surface-elevated", "text-text-primary");
+          langEnBtn.classList.remove("text-text-secondary");
+          langEnBtn.setAttribute("aria-pressed", "true");
+          langIdBtn.classList.remove("bg-surface-elevated", "text-text-primary");
+          langIdBtn.classList.add("text-text-secondary");
+          langIdBtn.setAttribute("aria-pressed", "false");
+        }
+      }
+
+      langEnBtn.addEventListener("click", function () { applyLanguage("en"); });
+      langIdBtn.addEventListener("click", function () { applyLanguage("id"); });
+
+      document.querySelectorAll(".filter-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          const filter = chip.getAttribute("data-filter");
+          document.querySelectorAll(".filter-chip").forEach(function (c) {
+            const active = c === chip;
+            c.setAttribute("aria-pressed", String(active));
+            c.classList.toggle("bg-primary-hover", active);
+            c.classList.toggle("text-primary-content", active);
+            c.classList.toggle("bg-surface", !active);
+            c.classList.toggle("border", !active);
+            c.classList.toggle("border-border", !active);
+            c.classList.toggle("text-text-secondary", !active);
+          });
+          document.querySelectorAll(".movie-card").forEach(function (card) {
+            const cats = card.getAttribute("data-category") || "";
+            const show = filter === "all" || cats.includes(filter);
+            card.classList.toggle("hidden", !show);
+          });
+        });
+      });
+
+      heroWatchBtn.addEventListener("click", function () { playerModal.showModal(); });
+      closeModalBtn.addEventListener("click", function () { playerModal.close(); });
+      modalDoneBtn.addEventListener("click", function () { playerModal.close(); });
+
+      mobileMenuBtn.addEventListener("click", function () {
+        navRail.classList.toggle("hidden");
+        navRail.classList.toggle("fixed");
+        navRail.classList.toggle("inset-y-0");
+        navRail.classList.toggle("left-0");
+        navRail.classList.toggle("flex");
+        navRail.classList.toggle("flex-col");
+        navRail.classList.toggle("justify-between");
+        navRail.classList.toggle("w-3xl");
+      });
+    })();
+  </script>
+
+
+</body></html>

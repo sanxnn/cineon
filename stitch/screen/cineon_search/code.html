@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search — Cineon</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E0482A',
+        'primary-hover': '#C83B20',
+        'primary-content': '#F3F4F6',
+        'secondary': '#EAB308',
+        'background': '#121417',
+        'surface': '#181B20',
+        'surface-elevated': '#20242C',
+        'text-primary': '#F3F4F6',
+        'text-secondary': '#9CA3AF',
+        'border': '#262A32',
+        'border-subtle': '#1E2229',
+        'success': '#10B981',
+        'warning': '#EAB308',
+        'error': '#EF4444',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '700' }],
+        'h1': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '700' }],
+        'h1-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'h2': ['18px', { lineHeight: '24px', letterSpacing: '-0.18px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '600' }],
+        'caption-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.12px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased selection:bg-primary selection:text-primary-content">
+  <div class="min-h-[1024px] flex flex-col md:flex-row bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside id="nav-rail" aria-label="Primary navigation" class="hidden md:flex md:flex-col md:justify-between md:w-3xl shrink-0 min-h-[1024px] bg-surface border-r border-border py-md items-center z-30" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-lg w-full">
+        <button type="button" aria-label="Toggle navigation rail" class="w-[40px] h-[40px] rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-elevated inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+        </button>
+        <nav class="flex flex-col items-center gap-sm w-full" aria-label="Main sections">
+          <a href="../home/Home.html" aria-label="Home" class="w-[44px] h-[44px] rounded-md flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-elevated">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          </a>
+          <a href="../watchlist/Watchlist.html" aria-label="Watchlist" class="w-[44px] h-[44px] rounded-md flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-elevated">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite</span>
+          </a>
+          <a href="../history/History.html" aria-label="History" class="w-[44px] h-[44px] rounded-md flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-elevated">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          </a>
+          <a href="../settings/Settings.html" aria-label="Settings" class="w-[44px] h-[44px] rounded-md flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-elevated">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+          </a>
+        </nav>
+      </div>
+      <div class="flex flex-col items-center gap-sm">
+        <button type="button" aria-label="Exit guest session" class="w-[44px] h-[44px] rounded-md flex items-center justify-center text-text-secondary hover:text-error hover:bg-surface-elevated">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 bg-background/90 backdrop-blur-md border-b border-border px-md md:px-lg py-sm flex items-center justify-between gap-sm md:gap-md">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="md:hidden w-[44px] h-[44px] rounded-md bg-surface border border-border text-text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <a href="../home/Home.html" class="inline-flex items-center gap-sm min-h-[44px] rounded-md">
+            <span class="w-[32px] h-[32px] rounded-md bg-primary-hover text-primary-content inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">movie</span>
+            </span>
+            <span data-design-text-token="h3" class="font-h3 text-h3 text-text-primary">Cineon</span>
+          </a>
+        </div>
+        <div class="flex items-center gap-sm shrink-0">
+          <div role="group" aria-label="Language selector" class="inline-flex items-center bg-surface border border-border rounded-md p-xs gap-xs">
+            <button id="lang-id-btn" type="button" aria-pressed="false" class="px-sm min-h-[36px] rounded-sm font-label text-label-sm text-text-secondary"><span data-design-text-token="label-sm" class="font-label text-label-sm">ID</span></button>
+            <button id="lang-en-btn" type="button" aria-pressed="true" class="px-sm min-h-[36px] rounded-sm font-label text-label-sm bg-surface-elevated text-text-primary"><span data-design-text-token="label-sm" class="font-label text-label-sm">EN</span></button>
+          </div>
+          <a href="../profile/Profile.html" aria-label="Guest profile" class="w-[44px] h-[44px] md:w-[36px] md:h-[36px] rounded-full overflow-hidden border border-border bg-surface-elevated hover:border-primary text-text-primary inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">G</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 px-md md:px-lg py-lg flex flex-col gap-lg">
+        <div class="flex flex-col gap-md max-w-2xl">
+          <h1 id="page-title" data-design-text-token="h1" class="font-h1 text-h1-mobile md:text-h1 text-text-primary">Search Catalog</h1>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-text-secondary absolute left-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="search-input" type="search" placeholder="Search movies, series, cast..." aria-label="Search movies, series, or cast" class="w-full min-h-[44px] pl-2xl pr-md rounded-lg bg-surface border border-border text-text-primary placeholder:text-text-secondary font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary">
+          </div>
+        </div>
+
+        <div id="search-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+          <a href="../movie-detail/MovieDetail.html" data-title="black panther wakanda forever action" class="search-item flex flex-col rounded-lg bg-surface hover:bg-surface-elevated border border-border overflow-hidden">
+            <div class="aspect-[3/4] bg-surface-elevated"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAMWg39ZcZn_A1BroHH17K_53XJrjxS9Pt5OSPdzw90u7w5ubkEAyQRsfxZdYYbMn-gA-YGAZRBN6m4EZX2uihus-mAuqmnZn6lq_2hDlX6VSB13ODarHutZv4QWP4Hhm4W6bWpmBFw_p8hSqsv9QcIBw0DZjwTIsrv28z6zJT3GlRgNyAPMGUE7svbm-AdMKmLC6xZi1tgtuhowcjOAxP8ZUcwYdssvyBQuVo1V-qLGHMLLDd1NmNdMA" alt="Black Panther: Wakanda Forever" class="w-full h-full object-cover"></div>
+            <div class="p-md"><h2 data-design-text-token="h3" class="font-h3 text-h3 text-text-primary truncate">Black Panther: Wakanda Forever</h2><p data-design-text-token="caption-sm" class="font-caption text-caption-sm text-text-secondary tabular-nums">2022 · ★ 4.6</p></div>
+          </a>
+          <a href="../series-detail/SeriesDetail.html" data-title="the bear drama series culinary" class="search-item flex flex-col rounded-lg bg-surface hover:bg-surface-elevated border border-border overflow-hidden">
+            <div class="aspect-[3/4] bg-surface-elevated"><img src="https://lh3.googleusercontent.com/aida/ALJJyrC4AZ8pGbSvgqtRncQa5Bqemk9RuoNHaQyL-O_ZpYWgNBVxe7rYZdRs-wDxi8ZdjIugxFxHOD29lfT34zwbMNkSPG1rWXiRYprYLLXs5VdHV1WNuGpam4-ORSg65H0Xgt2mKPm75ZObbU4sd0Yl27iCwuzO1spa8usuTPDOUcw301VbjHvjpbif-kDunpc1O0XPiilp_f2MhJ78OiQvFV3flgDCcHP6tXEJuivB_xRoTKGJvWIZ_X67mjU" alt="The Bear" class="w-full h-full object-cover"></div>
+            <div class="p-md"><h2 data-design-text-token="h3" class="font-h3 text-h3 text-text-primary truncate">The Bear</h2><p data-design-text-token="caption-sm" class="font-caption text-caption-sm text-text-secondary tabular-nums">2024 · 3 Seasons · ★ 4.7</p></div>
+          </a>
+          <a href="../movie-detail/MovieDetail.html" data-title="dune part two sci-fi" class="search-item flex flex-col rounded-lg bg-surface hover:bg-surface-elevated border border-border overflow-hidden">
+            <div class="aspect-[3/4] bg-surface-elevated"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBqBWoeQhqjLsTNgp4o-wgPPkn7YrLXtcc-1vQ_1RMx9lW5_w_yPi5bYvyoTGSLPLarpsdBiZftZka_kmGTA6wRW9piz50L1WE4OXHUSYnKbIvQAtzwHOU5um9hJW6SOb5HTEOUxzp1JpyjwDall-s9wnRXdaXyDf2BX8_ZP3CCKRovyBLgdP_uP5sfouKxS_T51l6x4ihEhdJGcD_AOgFrzDAo16A7Ph-GLfUm8mDypDTcQakK" alt="Dune: Part Two" class="w-full h-full object-cover"></div>
+            <div class="p-md"><h2 data-design-text-token="h3" class="font-h3 text-h3 text-text-primary truncate">Dune: Part Two</h2><p data-design-text-token="caption-sm" class="font-caption text-caption-sm text-text-secondary tabular-nums">2024 · ★ 4.8</p></div>
+          </a>
+          <a href="../movie-detail/MovieDetail.html" data-title="spider-man across the spider-verse animation" class="search-item flex flex-col rounded-lg bg-surface hover:bg-surface-elevated border border-border overflow-hidden">
+            <div class="aspect-[3/4] bg-surface-elevated"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCBqSdYJiYy5f9IviF-2MxxZUgFrkb4H7U2hXxsTASX089mhD2rFVAowJhY2E9dNlwSyvwyon_dkWFfGgxHrFPJAsjSF0c6VHz3w0aMqqOsEzou905vlAm5s4V1iBhqEWDdgpsEFcz_Z6f8qXOVqLP49r5gYp7UsAp2gWmOiPmbPdolRtPnaT3eh56QBchAWU-qmggeUnFr1GjuhS2lKbQkkArzYz5gIhhW4U2CxVZoMUollmmE1kg6GMuAfC0" alt="Across the Spider-Verse" class="w-full h-full object-cover"></div>
+            <div class="p-md"><h2 data-design-text-token="h3" class="font-h3 text-h3 text-text-primary truncate">Across the Spider-Verse</h2><p data-design-text-token="caption-sm" class="font-caption text-caption-sm text-text-secondary tabular-nums">2023 · ★ 4.9</p></div>
+          </a>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const input = document.getElementById("search-input");
+      input.addEventListener("input", function () {
+        const q = input.value.trim().toLowerCase();
+        document.querySelectorAll(".search-item").forEach(function (el) {
+          el.classList.toggle("hidden", q !== "" && !el.getAttribute("data-title").includes(q));
+        });
+      });
+      const langEn = document.getElementById("lang-en-btn");
+      const langId = document.getElementById("lang-id-btn");
+      function setLang(l) {
+        document.getElementById("page-title").textContent = l === "id" ? "Cari Katalog" : "Search Catalog";
+        input.placeholder = l === "id" ? "Cari film, serial, atau pemeran..." : "Search movies, series, cast...";
+        langId.classList.toggle("bg-surface-elevated", l === "id");
+        langId.classList.toggle("text-text-primary", l === "id");
+        langEn.classList.toggle("bg-surface-elevated", l === "en");
+        langEn.classList.toggle("text-text-primary", l === "en");
+      }
+      langEn.addEventListener("click", function () { setLang("en"); });
+      langId.addEventListener("click", function () { setLang("id"); });
+      document.getElementById("mobile-menu-btn").addEventListener("click", function () {
+        const nav = document.getElementById("nav-rail");
+        nav.classList.toggle("hidden");
+        nav.classList.toggle("fixed");
+        nav.classList.toggle("inset-y-0");
+        nav.classList.toggle("left-0");
+        nav.classList.toggle("flex");
+        nav.classList.toggle("flex-col");
+        nav.classList.toggle("justify-between");
+      });
+    })();
+  </script>
+
+
+</body></html>
