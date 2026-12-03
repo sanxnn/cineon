@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { messages } from "../../i18n/messages"
+import { messages } from "../../../i18n/messages"
 
 export default function NotFound() {
   const lang = usePathname()?.split("/")[1] === "en" ? "en" : "id"

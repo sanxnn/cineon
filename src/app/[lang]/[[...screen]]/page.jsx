@@ -196,14 +196,14 @@ export default async function Screen({ params, searchParams }) {
   if (screen.length === 1 && [...kinds, "search"].includes(route)) return <Listing lang={lang} t={t} kind={route} query={query} />
   if (screen.length === 2 && ["movie", "tv"].includes(route)) {
     const id = integer(segment)
-    if (id !== null) return <Detail lang={lang} t={t} kind={route === "movie" ? "movies" : "tv"} id={id} query={query} />
+    if (id !== null) return Detail({ lang, t, kind: route === "movie" ? "movies" : "tv", id, query })
   }
   if (route === "watch") {
     const id = integer(idParam)
-    if (screen.length === 3 && segment === "movie" && id !== null) return <Watch lang={lang} t={t} kind="movies" id={id} />
+    if (screen.length === 3 && segment === "movie" && id !== null) return Watch({ lang, t, kind: "movies", id })
     const season = integer(seasonParam, 0)
     const episode = integer(episodeParam)
-    if (screen.length === 5 && segment === "tv" && id !== null && season !== null && episode !== null) return <Watch lang={lang} t={t} kind="tv" id={id} season={season} episode={episode} />
+    if (screen.length === 5 && segment === "tv" && id !== null && season !== null && episode !== null) return Watch({ lang, t, kind: "tv", id, season, episode })
   }
   notFound()
 }

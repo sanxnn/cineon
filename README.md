@@ -37,6 +37,16 @@ Isi `SANXNN_API_BASE_URL` dengan origin gateway dan `SANXNN_API_TOKEN` dengan to
 | `npm run build` | Membuat build produksi |
 | `npm run start` | Menjalankan build produksi |
 
+## Smoke test deployment
+
+Jalankan Cineon dengan gateway produksi atau gateway uji yang memiliki data judul yang sama. Siapkan Chromium, lalu jalankan uji dari root proyek.
+
+```bash
+CHROMIUM_PATH=/usr/bin/chromium CINEON_TEST_URL=http://127.0.0.1:3001 npm run test:smoke
+```
+
+Gunakan URL deployment untuk menguji build yang dipublikasikan. Smoke test mencakup pencarian, pergantian bahasa, halaman 404, dan pemulihan iframe simulasi. Verifikasi video aktual mengikuti matriks sumber.
+
 ## Dokumentasi
 
 | Dokumen | Isi |

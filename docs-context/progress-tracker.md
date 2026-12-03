@@ -45,6 +45,14 @@ Implementasi Guest Mode. Fondasi aplikasi baru sudah memakai JavaScript dan Next
 - Artwork memakai rute Cineon terbatas ke CDN TMDB dan ukuran gambar dari kontrak gateway. Route tidak meneruskan kredensial.
 - Build, lint, dan uji Chromium 390/1440 px lulus untuk artwork, skip link, pilihan banner, pencarian sampai halaman tonton episode, bahasa, tema, dan ambient. Uji player memakai iframe simulasi.
 
+## Persiapan deployment uji · 4 Desember 2026
+
+- UX-01 lulus. Chromium menampilkan halaman 404 Cineon dalam bahasa Indonesia dan Inggris dengan status HTTP 404.
+- DEP-01 lulus. Lockfile memakai `source-map-js` 1.3.0. Audit dependensi produksi melaporkan nol temuan.
+- QA-01 tersedia sebagai `npm run test:smoke`. Uji mencakup query lintas bahasa, 404, dan pemulihan iframe simulasi.
+- Build uji tersedia di workspace pada port 3001. Deployment HTTPS masih membutuhkan host atau port preview terkonfigurasi.
+- Skema produksi detail serial masih memakai `Details` tanpa daftar musim. Fallback nomor musim tetap aktif.
+
 ## Berikutnya
 
 1. **P0** Verifikasi pemilih daftar musim setelah OpenAPI produksi menambahkan `seasons`.
